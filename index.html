@@ -1,51 +1,1330 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VOID/303 — Street Art Collective</title>
-<style>
-:root{--pink:#ff007f;--green:#00ff66;--cyan:#00f0ff;--yellow:#fcee0a;--purple:#8b5cf6;--ink:#09090b;--paper:#f0ede4}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#f7f7f2;background:var(--ink);font-family:Arial,sans-serif;overflow-x:hidden}.concrete{position:fixed;inset:0;z-index:-3;opacity:.22;background-image:radial-gradient(#fff 0.6px,transparent 0.6px),radial-gradient(#fff 0.5px,transparent 0.5px);background-size:11px 11px,17px 17px;background-position:0 0,5px 8px}#particles,#splash{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#particles{z-index:-2}#splash{z-index:90}.cursor,.trail{position:fixed;z-index:1000;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%)}.cursor{width:8px;height:8px;background:var(--pink);box-shadow:0 0 18px var(--pink)}.trail{width:36px;height:36px;border:2px solid var(--cyan);transition:.15s}.trail.active{width:55px;height:55px;border-color:var(--yellow)}.nav{position:sticky;top:0;height:70px;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:rgba(9,9,11,.82);border-bottom:2px solid var(--cyan);backdrop-filter:blur(14px)}.logo{border:0;background:none;color:var(--yellow);font:950 32px Impact,sans-serif;letter-spacing:5px;text-shadow:3px 3px var(--pink);cursor:pointer}.links{display:flex;gap:28px}.links a{color:#fff;text-decoration:none;text-transform:uppercase;font-size:12px;font-weight:900;letter-spacing:2px}.links a.active{color:var(--pink)}.hero{min-height:calc(100vh - 70px);display:flex;flex-direction:column;justify-content:center;padding:7vw}.eyebrow{color:var(--green);letter-spacing:8px;font-weight:900}.title{position:relative;width:max-content;font:950 clamp(90px,17vw,240px)/.75 Impact,sans-serif;text-transform:uppercase;letter-spacing:-8px;-webkit-text-stroke:2px #fff;text-shadow:9px 9px var(--pink),17px 17px #000}.title:before,.title:after{content:"NOISE";position:absolute;inset:0}.title:before{color:var(--cyan);clip-path:inset(12% 0 70%);transform:translate(-5px,2px)}.title:after{color:var(--pink);clip-path:inset(68% 0 8%);transform:translate(5px,-2px)}.type{min-height:32px;margin-top:35px;color:var(--cyan);font:900 18px monospace}.hero-buttons{display:flex;gap:14px;margin-top:25px}.brutal{border:3px solid #000;background:var(--yellow);color:#000;padding:15px 22px;font-weight:950;text-transform:uppercase;box-shadow:5px 5px var(--pink);text-decoration:none}.scroll{position:absolute;right:5vw;bottom:30px;width:62px;height:62px;border:2px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);text-decoration:none;animation:bob 1.3s infinite}@keyframes bob{50%{transform:translateY(10px)}}section{padding:110px 6vw}.heading{font:950 clamp(55px,9vw,110px)/.82 Impact,sans-serif;text-transform:uppercase;text-shadow:6px 6px var(--pink);margin:0 0 45px}.wall-shell{border:4px solid #000;background:var(--paper);box-shadow:10px 10px var(--cyan);overflow:hidden}.toolbar{height:64px;padding:10px;display:flex;align-items:center;gap:10px;background:#111}.swatch{width:36px;height:36px;border:2px solid #fff;border-radius:50%;cursor:pointer}.swatch.active{outline:3px solid var(--yellow);outline-offset:3px}.wall-tools{margin-left:auto;display:flex;align-items:center;gap:10px}#brush{accent-color:var(--pink)}.clear{border:2px solid #000;background:var(--pink);color:#fff;padding:10px 14px;font-weight:900}#wall{width:100%;height:520px;background:var(--paper);touch-action:none;cursor:crosshair}.gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:210px;gap:16px}.card{position:relative;grid-column:span 4;border:3px solid #000;overflow:hidden;cursor:pointer;box-shadow:5px 5px #000}.card:nth-child(1),.card:nth-child(5){grid-column:span 8}.card:nth-child(1),.card:nth-child(4){grid-row:span 2}.art{width:100%;height:100%;display:grid;place-items:center;font:950 clamp(45px,7vw,95px) Impact,sans-serif;transition:.35s}.a1{background:linear-gradient(135deg,var(--pink) 35%,#191119 36% 62%,var(--cyan) 63%)}.a2{background:repeating-linear-gradient(45deg,#111 0 12px,var(--yellow) 12px 24px);color:#111}.a3{background:radial-gradient(circle,var(--green) 12%,#111 13% 32%,var(--purple) 33% 52%,#111 53%)}.a4{background:conic-gradient(var(--pink),#111,var(--cyan),#111,var(--yellow),#111)}.a5{background:linear-gradient(160deg,#1c1c22 45%,var(--green) 46% 52%,#1c1c22 53%)}.a6{background:repeating-radial-gradient(circle at 20% 80%,var(--pink) 0 8px,#111 9px 22px)}.overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;background:linear-gradient(transparent,rgba(255,0,127,.92));transform:translateY(100%);transition:.3s}.card:hover .overlay{transform:none}.card:hover .art{transform:scale(1.08);filter:contrast(1.25)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.stat{min-height:180px;display:grid;place-items:center;border:3px solid #000;background:#17171a;box-shadow:7px 7px var(--cyan);text-align:center}.stat b{font:950 clamp(60px,8vw,100px) Impact}.stat span{color:var(--pink);font-weight:900;text-transform:uppercase}.contact{display:grid;grid-template-columns:1fr 1fr;gap:30px}.contact-copy{line-height:1.8;color:#aaa}.form{display:grid;gap:14px;padding:24px;border:3px solid #000;background:#17171a;box-shadow:8px 8px var(--pink)}.form label{font-weight:900;text-transform:uppercase}.form input,.form textarea{width:100%;margin-top:7px;border:3px solid #444;padding:14px;background:#09090b;color:#fff;outline:none}.form input:focus,.form textarea:focus{border-color:var(--cyan)}.form .bad{border-color:#ff1744;animation:shake .3s linear 2;box-shadow:0 0 18px #ff1744}@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}.send{border:3px solid #000;background:var(--green);padding:15px;font-weight:950;text-transform:uppercase}.lightbox{position:fixed;inset:0;z-index:500;display:none;place-items:center;background:rgba(0,0,0,.92);padding:30px}.lightbox.open{display:grid}.lbbox{position:relative;width:min(900px,92vw);height:min(620px,78vh);border:4px solid var(--cyan);box-shadow:10px 10px var(--pink)}.lbbox .art{font-size:clamp(90px,16vw,180px)}.lbclose{position:absolute;z-index:2;right:-18px;top:-18px;width:44px;height:44px;border:3px solid #000;background:var(--yellow);font-weight:900}.player{position:fixed;z-index:150;left:50%;bottom:12px;transform:translateX(-50%);width:min(720px,calc(100vw - 24px));height:68px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:8px 14px;border:2px solid var(--cyan);background:rgba(9,9,11,.92);backdrop-filter:blur(12px);box-shadow:5px 5px var(--pink)}.controls{display:flex;gap:8px}.controls button{width:38px;height:38px;border:2px solid #000;background:var(--yellow)}.track{font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.eq{height:38px;display:flex;align-items:flex-end;gap:3px}.eq i{width:4px;height:20%;background:var(--green);animation:eq .7s alternate infinite}.eq i:nth-child(2){animation-delay:-.2s}.eq i:nth-child(3){animation-delay:-.45s}.eq i:nth-child(4){animation-delay:-.1s}.eq i:nth-child(5){animation-delay:-.35s}.eq.paused i{animation-play-state:paused}@keyframes eq{to{height:95%}}footer{text-align:center;padding:50px 20px 110px;color:#777}.spray{position:fixed;z-index:999;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%);animation:spray .55s forwards}@keyframes spray{to{opacity:0;transform:translate(-50%,-50%) scale(8)}}@media(max-width:900px){.links{display:none}.hero{padding:24px}.title{font-size:clamp(78px,24vw,150px)}.gallery{grid-template-columns:repeat(2,1fr)}.card,.card:nth-child(1),.card:nth-child(5){grid-column:span 1}.card:nth-child(1),.card:nth-child(4){grid-row:span 1}.stats{grid-template-columns:repeat(2,1fr)}.contact{grid-template-columns:1fr}}@media(max-width:560px){.nav{height:62px}.title{letter-spacing:-3px}.hero{min-height:calc(100vh - 62px)}.scroll{display:none}section{padding:72px 16px}#wall{height:420px}.wall-tools{width:100%;margin:0}.toolbar{height:auto;flex-wrap:wrap}.gallery{grid-template-columns:1fr}.card{grid-column:span 1!important}.stats{grid-template-columns:1fr 1fr}.stat{min-height:140px}.cursor,.trail{display:none}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0c">
+  <title>VOID/303 — Street Art Collective</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Permanent+Marker&family=Rubik+Glitch&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0a0a0c;
+      --paper: #f2eee3;
+      --panel: #17171b;
+      --pink: #ff007f;
+      --green: #00ff66;
+      --cyan: #00f0ff;
+      --yellow: #fcee0a;
+      --purple: #8b5cf6;
+      --muted: #aaaab2;
+      --header-height: 72px;
+      --hard-shadow: 6px 6px 0 #000;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #f7f7f2;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 0, 127, 0.12), transparent 22rem),
+        radial-gradient(circle at 82% 38%, rgba(0, 240, 255, 0.07), transparent 26rem),
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
+        var(--ink);
+      background-size: auto, auto, 26px 26px, 26px 26px, auto;
+      font-family: "Inter", Arial, sans-serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -4;
+      opacity: 0.12;
+      pointer-events: none;
+      background-image:
+        radial-gradient(#ffffff 0.7px, transparent 0.8px),
+        radial-gradient(#ffffff 0.5px, transparent 0.7px);
+      background-size: 13px 13px, 19px 19px;
+      background-position: 0 0, 7px 9px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button,
+    a,
+    input,
+    textarea {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img,
+    canvas {
+      display: block;
+    }
+
+    #particleCanvas,
+    #easterCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #particleCanvas {
+      z-index: -2;
+    }
+
+    #easterCanvas {
+      z-index: 2200;
+    }
+
+    .cursor-dot,
+    .cursor-trail {
+      position: fixed;
+      z-index: 3000;
+      pointer-events: none;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .cursor-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--pink);
+      box-shadow: 0 0 14px var(--pink), 0 0 30px var(--pink);
+    }
+
+    .cursor-trail {
+      width: 38px;
+      height: 38px;
+      border: 2px solid var(--cyan);
+      transition: width 180ms ease, height 180ms ease, border-color 180ms ease;
+    }
+
+    .cursor-trail.active {
+      width: 58px;
+      height: 58px;
+      border-color: var(--yellow);
+    }
+
+    .spray-dot {
+      position: fixed;
+      z-index: 2999;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      animation: sprayOut 620ms ease-out forwards;
+    }
+
+    @keyframes sprayOut {
+      to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(8);
+      }
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      height: var(--header-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(20px, 5vw, 76px);
+      border-bottom: 2px solid rgba(0, 240, 255, 0.75);
+      background: rgba(10, 10, 12, 0.78);
+      backdrop-filter: blur(15px);
+    }
+
+    .logo {
+      border: 0;
+      background: transparent;
+      color: var(--yellow);
+      font-family: "Bebas Neue", Impact, sans-serif;
+      font-size: 34px;
+      letter-spacing: 5px;
+      text-shadow: 3px 3px 0 var(--pink);
+      user-select: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2vw, 30px);
+    }
+
+    .nav-links a {
+      position: relative;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      right: 100%;
+      bottom: -10px;
+      left: 0;
+      height: 3px;
+      background: var(--pink);
+      transition: right 220ms ease;
+    }
+
+    .nav-links a.active::after {
+      right: 0;
+    }
+
+    .hero {
+      position: relative;
+      min-height: calc(100vh - var(--header-height));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 70px clamp(24px, 8vw, 120px);
+      overflow: hidden;
+    }
+
+    .eyebrow {
+      margin-bottom: 18px;
+      color: var(--green);
+      font-size: clamp(11px, 1.2vw, 15px);
+      font-weight: 900;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      position: relative;
+      width: max-content;
+      max-width: 100%;
+      color: transparent;
+      font-family: "Rubik Glitch", "Bebas Neue", Impact, sans-serif;
+      font-size: clamp(84px, 17vw, 230px);
+      font-weight: 900;
+      line-height: 0.78;
+      letter-spacing: -7px;
+      text-transform: uppercase;
+      -webkit-text-stroke: 2px #f7f7f2;
+      text-shadow: 9px 9px 0 var(--pink), 18px 18px 0 #000;
+    }
+
+    .hero-title::before,
+    .hero-title::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      color: transparent;
+      -webkit-text-stroke: 2px #f7f7f2;
+      opacity: 0.72;
+    }
+
+    .hero-title::before {
+      color: var(--cyan);
+      clip-path: inset(14% 0 68% 0);
+      transform: translate(-5px, 2px);
+    }
+
+    .hero-title::after {
+      color: var(--pink);
+      clip-path: inset(66% 0 8% 0);
+      transform: translate(5px, -2px);
+    }
+
+    .typewriter {
+      min-height: 42px;
+      margin-top: 34px;
+      color: var(--cyan);
+      font-family: monospace;
+      font-size: clamp(16px, 2vw, 24px);
+      font-weight: 900;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .brutal-button {
+      border: 3px solid #000;
+      background: var(--yellow);
+      color: #000;
+      padding: 15px 22px;
+      box-shadow: 5px 5px 0 var(--pink);
+      font-weight: 950;
+      text-transform: uppercase;
+      transition: transform 150ms ease, box-shadow 150ms ease;
+    }
+
+    .brutal-button:hover {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0 var(--pink);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      right: clamp(20px, 5vw, 76px);
+      bottom: 35px;
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--cyan);
+      border-radius: 50%;
+      color: var(--cyan);
+      animation: scrollBob 1.4s ease-in-out infinite;
+    }
+
+    @keyframes scrollBob {
+      50% {
+        transform: translateY(10px);
+      }
+    }
+
+    section {
+      position: relative;
+      padding: 110px clamp(20px, 6vw, 90px);
+    }
+
+    .section-title {
+      margin-bottom: 44px;
+      font-family: "Bebas Neue", Impact, sans-serif;
+      font-size: clamp(56px, 9vw, 112px);
+      line-height: 0.82;
+      text-transform: uppercase;
+      text-shadow: 6px 6px 0 var(--pink);
+    }
+
+    .wall-shell {
+      overflow: hidden;
+      border: 4px solid #000;
+      background: var(--paper);
+      box-shadow: 10px 10px 0 var(--cyan);
+      clip-path: polygon(0 2%, 5% 0, 12% 1.5%, 19% 0, 100% 2%, 99% 98%, 94% 100%, 6% 99%, 0 96%);
+    }
+
+    .wall-toolbar {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px;
+      border-bottom: 3px solid #000;
+      background: #111;
+    }
+
+    .color-chip {
+      width: 36px;
+      height: 36px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      box-shadow: 3px 3px 0 #000;
+    }
+
+    .color-chip.active {
+      outline: 3px solid var(--yellow);
+      outline-offset: 3px;
+    }
+
+    #wallCanvas {
+      width: 100%;
+      height: 520px;
+      background: var(--paper);
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .wall-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-inline-start: auto;
+    }
+
+    #brushSize {
+      width: 120px;
+      accent-color: var(--pink);
+    }
+
+    .clear-wall {
+      border: 2px solid #000;
+      background: var(--pink);
+      color: #fff;
+      padding: 10px 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 210px;
+      gap: 16px;
+    }
+
+    .gallery-item {
+      position: relative;
+      grid-column: span 4;
+      overflow: hidden;
+      border: 3px solid #000;
+      background: var(--panel);
+      box-shadow: var(--hard-shadow);
+      cursor: pointer;
+    }
+
+    .gallery-item:nth-child(1),
+    .gallery-item:nth-child(5) {
+      grid-column: span 8;
+    }
+
+    .gallery-item:nth-child(1),
+    .gallery-item:nth-child(4) {
+      grid-row: span 2;
+    }
+
+    .art {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      font-family: "Bebas Neue", Impact, sans-serif;
+      font-size: clamp(44px, 7vw, 100px);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: transform 350ms ease, filter 350ms ease;
+    }
+
+    .art-one {
+      background: linear-gradient(135deg, var(--pink) 0 35%, #18101a 35% 60%, var(--cyan) 60%);
+    }
+
+    .art-two {
+      background: repeating-linear-gradient(45deg, #111 0 12px, var(--yellow) 12px 24px);
+      color: #111;
+    }
+
+    .art-three {
+      background: radial-gradient(circle, var(--green) 0 12%, #111 13% 32%, var(--purple) 33% 52%, #111 53%);
+    }
+
+    .art-four {
+      background: conic-gradient(from 45deg, var(--pink), #111, var(--cyan), #111, var(--yellow), #111);
+    }
+
+    .art-five {
+      background: linear-gradient(160deg, #1c1c22 45%, var(--green) 46% 52%, #1c1c22 53%), #111;
+    }
+
+    .art-six {
+      background: repeating-radial-gradient(circle at 20% 80%, var(--pink) 0 8px, #111 9px 22px);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px;
+      background: linear-gradient(transparent 18%, rgba(255, 0, 127, 0.94));
+      transform: translateY(105%);
+      transition: transform 320ms ease;
+    }
+
+    .gallery-item:hover .gallery-overlay,
+    .gallery-item:focus-within .gallery-overlay {
+      transform: translateY(0);
+    }
+
+    .gallery-item:hover .art {
+      transform: scale(1.08) rotate(-1deg);
+      filter: contrast(1.3);
+    }
+
+    .gallery-overlay h3 {
+      font-size: 26px;
+      text-transform: uppercase;
+    }
+
+    .gallery-overlay p {
+      font-family: monospace;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .stat {
+      min-height: 180px;
+      display: grid;
+      place-items: center;
+      border: 3px solid #000;
+      background: #17171a;
+      box-shadow: 7px 7px 0 var(--cyan);
+      text-align: center;
+    }
+
+    .stat strong {
+      color: var(--yellow);
+      font-family: "Bebas Neue", Impact, sans-serif;
+      font-size: clamp(58px, 8vw, 98px);
+    }
+
+    .stat span {
+      color: var(--pink);
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .contact-copy {
+      padding: 20px 0;
+    }
+
+    .contact-copy p {
+      max-width: 520px;
+      color: #bbb;
+      line-height: 1.8;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 14px;
+      padding: 24px;
+      border: 3px solid #000;
+      background: #17171a;
+      box-shadow: 8px 8px 0 var(--pink);
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field label {
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 3px solid #444;
+      outline: none;
+      background: #0a0a0c;
+      color: #fff;
+      padding: 14px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
+    }
+
+    .field input.invalid,
+    .field textarea.invalid {
+      border-color: #ff1744;
+      box-shadow: 0 0 18px #ff1744;
+      animation: violentShake 320ms linear 2;
+    }
+
+    @keyframes violentShake {
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-5px); }
+    }
+
+    .submit-button {
+      border: 3px solid #000;
+      background: var(--green);
+      color: #000;
+      padding: 15px;
+      font-weight: 950;
+      text-transform: uppercase;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      place-items: center;
+      background: rgba(0, 0, 0, 0.92);
+      padding: 30px;
+    }
+
+    .lightbox.open {
+      display: grid;
+    }
+
+    .lightbox-content {
+      position: relative;
+      width: min(900px, 92vw);
+      height: min(620px, 78vh);
+      border: 4px solid var(--cyan);
+      box-shadow: 10px 10px 0 var(--pink);
+    }
+
+    .lightbox-content .art {
+      font-size: clamp(70px, 16vw, 180px);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      right: -18px;
+      top: -18px;
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      border: 3px solid #000;
+      background: var(--yellow);
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .player {
+      position: fixed;
+      left: 50%;
+      bottom: 12px;
+      z-index: 700;
+      width: min(720px, calc(100vw - 24px));
+      height: 68px;
+      transform: translateX(-50%);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 14px;
+      border: 2px solid var(--cyan);
+      background: rgba(10, 10, 12, 0.94);
+      backdrop-filter: blur(12px);
+      box-shadow: 5px 5px 0 var(--pink);
+    }
+
+    .track-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .track-controls button {
+      width: 38px;
+      height: 38px;
+      border: 2px solid #000;
+      background: var(--yellow);
+    }
+
+    .track-info {
+      min-width: 0;
+    }
+
+    .track-name {
+      overflow: hidden;
+      font-weight: 900;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .equalizer {
+      height: 38px;
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .equalizer i {
+      width: 4px;
+      height: 20%;
+      background: var(--green);
+      animation: equalize 700ms ease-in-out infinite alternate;
+    }
+
+    .equalizer i:nth-child(2) { animation-delay: -200ms; }
+    .equalizer i:nth-child(3) { animation-delay: -450ms; }
+    .equalizer i:nth-child(4) { animation-delay: -100ms; }
+    .equalizer i:nth-child(5) { animation-delay: -350ms; }
+    .equalizer.paused i { animation-play-state: paused; }
+
+    @keyframes equalize {
+      from { height: 15%; }
+      to { height: 95%; }
+    }
+
+    .footer {
+      padding: 50px 20px 110px;
+      color: #777;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero { padding-inline: 24px; }
+      .hero-title { letter-spacing: -3px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item,
+      .gallery-item:nth-child(1),
+      .gallery-item:nth-child(5) { grid-column: span 1; }
+      .gallery-item:nth-child(1),
+      .gallery-item:nth-child(4) { grid-row: span 1; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      :root { --header-height: 62px; }
+      .hero { min-height: calc(100vh - var(--header-height)); }
+      .hero-title { font-size: clamp(70px, 24vw, 120px); }
+      .scroll-indicator { display: none; }
+      section { padding: 72px 16px; }
+      #wallCanvas { height: 420px; }
+      .wall-tools { width: 100%; margin-inline-start: 0; }
+      #brushSize { flex: 1; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item { grid-column: span 1 !important; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat { min-height: 140px; }
+      .player { height: 60px; }
+      .cursor-dot,
+      .cursor-trail { display: none; }
+    }
+  </style>
 </head>
 <body>
-<div class="concrete"></div><canvas id="particles"></canvas><canvas id="splash"></canvas>
-<div class="cursor"></div><div class="trail"></div>
-<nav class="nav"><button class="logo" id="logo">VOID/303</button><div class="links"><a class="active" href="#home">Home</a><a href="#wall">Wall</a><a href="#work">Work</a><a href="#stats">Stats</a><a href="#contact">Contact</a></div></nav>
-<header class="hero" id="home"><div class="eyebrow">UNAUTHORIZED VISUAL CULTURE</div><h1 class="title">NOISE</h1><div class="type" id="type"></div><div class="hero-buttons"><a class="brutal" href="#wall">Paint the wall</a><a class="brutal" href="#work" style="background:var(--cyan)">View work</a></div><a class="scroll" href="#wall">↓</a></header>
-<main>
-<section id="wall"><h2 class="heading">Graffiti<br>Wall</h2><div class="wall-shell"><div class="toolbar"><button class="swatch active" data-color="#ff007f" style="background:#ff007f"></button><button class="swatch" data-color="#00ff66" style="background:#00ff66"></button><button class="swatch" data-color="#00f0ff" style="background:#00f0ff"></button><button class="swatch" data-color="#fcee0a" style="background:#fcee0a"></button><div class="wall-tools"><label>SIZE</label><input id="brush" type="range" min="2" max="40" value="12"><button class="clear" id="clear">CLEAR WALL</button></div></div><canvas id="wall"></canvas></div></section>
-<section id="work"><h2 class="heading">Selected<br>Chaos</h2><div class="gallery"><article class="card"><div class="art a1">NEON</div><div class="overlay"><h3>NEON RIOT</h3><p>Cyber district / 2026</p></div></article><article class="card"><div class="art a2">VOLT</div><div class="overlay"><h3>VOLTAGE</h3><p>Industrial district</p></div></article><article class="card"><div class="art a3">VOID</div><div class="overlay"><h3>BLACK HOLE</h3><p>Archive 014</p></div></article><article class="card"><div class="art a4">RAW</div><div class="overlay"><h3>RAW MATTER</h3><p>Concrete series</p></div></article><article class="card"><div class="art a5">CTRL</div><div class="overlay"><h3>CTRL_</h3><p>Digital intervention</p></div></article><article class="card"><div class="art a6">SIN</div><div class="overlay"><h3>SIN CITY</h3><p>Night walls</p></div></article></div></section>
-<section id="stats"><h2 class="heading">Street<br>Numbers</h2><div class="stats"><div class="stat"><b data-target="100">0</b><span>Walls</span></div><div class="stat"><b data-target="42">0</b><span>Cities</span></div><div class="stat"><b data-target="250">0</b><span>Canisters</span></div><div class="stat"><b data-target="18">0</b><span>Artists</span></div></div></section>
-<section id="contact"><h2 class="heading">Get In<br>Touch</h2><div class="contact"><div class="contact-copy"><p>Got a wall, an idea, or a beautiful mess that needs attention? Send a signal to the collective.</p></div><form class="form" id="form" novalidate><div><label>Name</label><input id="name" required></div><div><label>Email</label><input id="email" type="email" required></div><div><label>Message</label><textarea id="message" rows="5" required></textarea></div><button class="send">SEND THE SIGNAL</button></form></div></section>
-</main>
-<div class="lightbox" id="lightbox"><div class="lbbox" id="lbbox"><button class="lbclose" id="lbclose">×</button></div></div>
-<aside class="player"><div class="controls"><button id="prev">‹</button><button id="play">▶</button><button id="next">›</button></div><div class="track" id="track">Street Frequency — 001</div><div class="eq paused" id="eq"><i></i><i></i><i></i><i></i><i></i></div></aside>
-<footer>VOID/303 COLLECTIVE © 2026 — ALL CITY RIGHTS RESERVED</footer>
-<script>
-(()=>{'use strict';
-/* Cursor movement and hover feedback */
-const dot=document.querySelector('.cursor'),trail=document.querySelector('.trail');let tx=0,ty=0;window.addEventListener('pointermove',e=>{dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';tx=e.clientX;ty=e.clientY});function cursorLoop(){let x=parseFloat(trail.style.left)||tx,y=parseFloat(trail.style.top)||ty;trail.style.left=x+(tx-x)*.16+'px';trail.style.top=y+(ty-y)*.16+'px';requestAnimationFrame(cursorLoop)}cursorLoop();document.querySelectorAll('a,button,input,textarea').forEach(el=>{el.onmouseenter=()=>trail.classList.add('active');el.onmouseleave=()=>trail.classList.remove('active')});window.addEventListener('pointerdown',e=>{for(let i=0;i<7;i++){const s=document.createElement('span');s.className='spray';s.style.left=e.clientX+(Math.random()*24-12)+'px';s.style.top=e.clientY+(Math.random()*24-12)+'px';s.style.width=s.style.height=(4+Math.random()*7)+'px';s.style.background=['#ff007f','#00ff66','#00f0ff','#fcee0a'][i%4];document.body.appendChild(s);s.onanimationend=()=>s.remove()}});
-/* Full-screen reactive particle network */
-const pc=document.querySelector('#particles'),px=pc.getContext('2d');let pw=innerWidth,ph=innerHeight,parts=[],mouse={x:-1000,y:-1000};function sizeParticles(){const d=Math.min(devicePixelRatio||1,2);pw=innerWidth;ph=innerHeight;pc.width=pw*d;pc.height=ph*d;pc.style.width=pw+'px';pc.style.height=ph+'px';px.setTransform(d,0,0,d,0,0);parts=Array.from({length:Math.min(100,Math.floor(pw*ph/15000))},()=>({x:Math.random()*pw,y:Math.random()*ph,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.5}))}function particleLoop(){px.clearRect(0,0,pw,ph);parts.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>pw)p.vx*=-1;if(p.y<0||p.y>ph)p.vy*=-1;const md=Math.hypot(p.x-mouse.x,p.y-mouse.y);if(md<120){p.x+=(p.x-mouse.x)*.012;p.y+=(p.y-mouse.y)*.012}px.beginPath();px.arc(p.x,p.y,p.r,0,Math.PI*2);px.fillStyle='rgba(0,240,255,.7)';px.fill();for(let j=i+1;j<parts.length;j++){const q=parts[j],dist=Math.hypot(p.x-q.x,p.y-q.y);if(dist<105){px.beginPath();px.moveTo(p.x,p.y);px.lineTo(q.x,q.y);px.strokeStyle='rgba(255,0,127,'+(1-dist/105)*.18+')';px.stroke()}}});requestAnimationFrame(particleLoop)}sizeParticles();particleLoop();addEventListener('resize',sizeParticles);addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
-/* Typewriter hero subtitle */
-const words=['WE PAINT THE PLACES THEY IGNORE.','COLOR OUTSIDE EVERY RULE.','STAY UNSEEN. STAY LOUD.','ART WITHOUT PERMISSION.'];let wi=0,ci=0,erase=false;function type(){const word=words[wi];ci+=erase?-1:1;document.querySelector('#type').textContent=word.slice(0,ci);if(!erase&&ci===word.length){erase=true;setTimeout(type,1400)}else if(erase&&ci===0){erase=false;wi=(wi+1)%words.length;setTimeout(type,300)}else setTimeout(type,erase?35:70)}type();
-/* Interactive wall with mouse, pen and touch support */
-const wc=document.querySelector('#wall'),wx=wc.getContext('2d');let drawing=false,color='#ff007f',last=null;function sizeWall(){const rect=wc.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);wc.width=rect.width*d;wc.height=rect.height*d;wx.setTransform(d,0,0,d,0,0);wx.fillStyle='#f0ede4';wx.fillRect(0,0,rect.width,rect.height);wx.lineCap='round';wx.lineJoin='round'}function point(e){const r=wc.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}sizeWall();wc.addEventListener('pointerdown',e=>{e.preventDefault();drawing=true;wc.setPointerCapture(e.pointerId);last=point(e)});wc.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const p=point(e);wx.beginPath();wx.moveTo(last.x,last.y);wx.lineTo(p.x,p.y);wx.strokeStyle=color;wx.lineWidth=+document.querySelector('#brush').value;wx.shadowColor=color;wx.shadowBlur=8;wx.stroke();wx.shadowBlur=0;last=p});function stopWall(e){drawing=false;last=null;if(e&&wc.hasPointerCapture(e.pointerId))wc.releasePointerCapture(e.pointerId)}wc.addEventListener('pointerup',stopWall);wc.addEventListener('pointercancel',stopWall);document.querySelectorAll('.swatch').forEach(s=>s.onclick=()=>{document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));s.classList.add('active');color=s.dataset.color});document.querySelector('#clear').onclick=()=>{const r=wc.getBoundingClientRect();wx.fillStyle='#f0ede4';wx.fillRect(0,0,r.width,r.height)};addEventListener('resize',sizeWall);
-/* Gallery lightbox */
-const lb=document.querySelector('#lightbox'),lbox=document.querySelector('#lbbox');document.querySelectorAll('.card').forEach(card=>card.onclick=()=>{lbox.querySelectorAll('.art').forEach(a=>a.remove());const art=card.querySelector('.art').cloneNode(true);lbox.appendChild(art);lb.classList.add('open');document.body.style.overflow='hidden'});document.querySelector('#lbclose').onclick=()=>{lb.classList.remove('open');document.body.style.overflow=''};lb.onclick=e=>{if(e.target===lb){lb.classList.remove('open');document.body.style.overflow=''}};addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
-/* Scroll spy navigation */
-const navLinks=document.querySelectorAll('.links a'),targets=document.querySelectorAll('header[id],section[id]');new IntersectionObserver(entries=>entries.forEach(en=>{if(en.isIntersecting)navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#+id'.replace('+id','#'+en.target.id)))}),{rootMargin:'-35% 0 -55%',threshold:0}).observe;
-const spy=new IntersectionObserver(entries=>entries.forEach(en=>{if(en.isIntersecting)navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-35% 0 -55%',threshold:0});targets.forEach(t=>spy.observe(t));
-/* Animated counters */
-let statsDone=false;const so=new IntersectionObserver(entries=>{if(!entries[0].isIntersecting||statsDone)return;statsDone=true;document.querySelectorAll('[data-target]').forEach(n=>{const target=+n.dataset.target,start=performance.now();function count(now){const p=Math.min((now-start)/1400,1),e=1-Math.pow(1-p,3);n.textContent=Math.round(target*e);if(p<1)requestAnimationFrame(count)}requestAnimationFrame(count)})},{threshold:.35});so.observe(document.querySelector('#stats'));
-/* Custom validation */
-const form=document.querySelector('#form');form.onsubmit=e=>{e.preventDefault();let ok=true;form.querySelectorAll('input,textarea').forEach(f=>{const bad=!f.value.trim()||(f.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value));f.classList.toggle('bad',bad);if(bad)ok=false});if(ok){form.querySelector('.send').textContent='SIGNAL SENT ✓';form.reset()}};form.querySelectorAll('input,textarea').forEach(f=>f.oninput=()=>f.classList.remove('bad'));
-/* Faux audio player */
-const tracks=['Street Frequency — 001','Concrete Dreams — 002','Midnight Tags — 003','Neon Alley — 004'];let track=0,playing=false;function player(){document.querySelector('#play').textContent=playing?'Ⅱ':'▶';document.querySelector('#eq').classList.toggle('paused',!playing);document.querySelector('#track').textContent=tracks[track]}document.querySelector('#play').onclick=()=>{playing=!playing;player()};document.querySelector('#prev').onclick=()=>{track=(track-1+tracks.length)%tracks.length;player()};document.querySelector('#next').onclick=()=>{track=(track+1)%tracks.length;player()};
-/* Five-click paint splash easter egg */
-const sc=document.querySelector('#splash'),sx=sc.getContext('2d');function sizeSplash(){const d=Math.min(devicePixelRatio||1,2);sc.width=innerWidth*d;sc.height=innerHeight*d;sc.style.width=innerWidth+'px';sc.style.height=innerHeight+'px';sx.setTransform(d,0,0,d,0,0)}sizeSplash();addEventListener('resize',sizeSplash);let clicks=0,puffs=[];document.querySelector('#logo').onclick=()=>{clicks++;if(clicks<5)return;clicks=0;const r=document.querySelector('#logo').getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height/2;puffs=[];for(let i=0;i<220;i++){const a=Math.random()*Math.PI*2,v=3+Math.random()*11;puffs.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,size:3+Math.random()*16,life:45+Math.random()*45,color:['#ff007f','#00ff66','#00f0ff','#fcee0a'][Math.floor(Math.random()*4)]})}function splash(){sx.clearRect(0,0,innerWidth,innerHeight);puffs=puffs.filter(p=>p.life>0);puffs.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.vx*=.985;p.life--;sx.globalAlpha=Math.max(p.life/70,0);sx.fillStyle=p.color;sx.beginPath();sx.arc(p.x,p.y,p.size,0,Math.PI*2);sx.fill()});sx.globalAlpha=1;if(puffs.length)requestAnimationFrame(splash)}splash()};
-})();
-</script>
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+  <canvas id="easterCanvas" aria-hidden="true"></canvas>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-trail" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="Main navigation">
+    <button class="logo" id="mainLogo" type="button" aria-label="VOID 303 home">VOID/303</button>
+    <div class="nav-links">
+      <a class="active" href="#home">Home</a>
+      <a href="#wall">Wall</a>
+      <a href="#work">Work</a>
+      <a href="#stats">Stats</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="eyebrow">Unauthorized visual culture</div>
+    <h1 class="hero-title" data-text="NOISE">NOISE</h1>
+    <div class="typewriter" id="typewriter" aria-live="polite"></div>
+    <div class="hero-actions">
+      <a class="brutal-button" href="#wall">Paint the wall</a>
+      <a class="brutal-button" href="#work" style="background: var(--cyan)">View work</a>
+    </div>
+    <a class="scroll-indicator" href="#wall" aria-label="Scroll to graffiti wall">↓</a>
+  </header>
+
+  <main>
+    <section id="wall">
+      <h2 class="section-title">Graffiti<br>Wall</h2>
+      <div class="wall-shell">
+        <div class="wall-toolbar">
+          <button class="color-chip active" type="button" data-color="#ff007f" style="background:#ff007f" aria-label="Pink spray color"></button>
+          <button class="color-chip" type="button" data-color="#00ff66" style="background:#00ff66" aria-label="Green spray color"></button>
+          <button class="color-chip" type="button" data-color="#00f0ff" style="background:#00f0ff" aria-label="Cyan spray color"></button>
+          <button class="color-chip" type="button" data-color="#fcee0a" style="background:#fcee0a" aria-label="Yellow spray color"></button>
+          <div class="wall-tools">
+            <label for="brushSize">SIZE</label>
+            <input id="brushSize" type="range" min="2" max="40" value="12">
+            <button class="clear-wall" id="clearWall" type="button">Clear Wall</button>
+          </div>
+        </div>
+        <canvas id="wallCanvas" aria-label="Interactive graffiti drawing canvas"></canvas>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2 class="section-title">Selected<br>Chaos</h2>
+      <div class="gallery-grid">
+        <article class="gallery-item" tabindex="0">
+          <div class="art art-one">NEON</div>
+          <div class="gallery-overlay"><h3>Neon Riot</h3><p>Cyber district / 2026</p></div>
+        </article>
+        <article class="gallery-item" tabindex="0">
+          <div class="art art-two">VOLT</div>
+          <div class="gallery-overlay"><h3>Voltage</h3><p>Industrial district</p></div>
+        </article>
+        <article class="gallery-item" tabindex="0">
+          <div class="art art-three">VOID</div>
+          <div class="gallery-overlay"><h3>Black Hole</h3><p>Archive No. 014</p></div>
+        </article>
+        <article class="gallery-item" tabindex="0">
+          <div class="art art-four">RAW</div>
+          <div class="gallery-overlay"><h3>Raw Matter</h3><p>Concrete series</p></div>
+        </article>
+        <article class="gallery-item" tabindex="0">
+          <div class="art art-five">CTRL</div>
+          <div class="gallery-overlay"><h3>CTRL_</h3><p>Digital intervention</p></div>
+        </article>
+        <article class="gallery-item" tabindex="0">
+          <div class="art art-six">SIN</div>
+          <div class="gallery-overlay"><h3>Sin City</h3><p>Night walls</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="stats">
+      <h2 class="section-title">Street<br>Numbers</h2>
+      <div class="stats-grid">
+        <div class="stat"><strong data-target="100">0</strong><span>Walls</span></div>
+        <div class="stat"><strong data-target="42">0</strong><span>Cities</span></div>
+        <div class="stat"><strong data-target="250">0</strong><span>Canisters</span></div>
+        <div class="stat"><strong data-target="18">0</strong><span>Artists</span></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Get In<br>Touch</h2>
+      <div class="contact-grid">
+        <div class="contact-copy">
+          <p>Got a wall, an idea, or a beautiful mess that needs attention? Send a signal to the collective.</p>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+          <button class="submit-button" type="submit">Send the signal</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork preview">
+    <div class="lightbox-content" id="lightboxContent">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close preview">×</button>
+    </div>
+  </div>
+
+  <aside class="player" aria-label="Music player">
+    <div class="track-controls">
+      <button id="previousTrack" type="button" aria-label="Previous track">‹</button>
+      <button id="playToggle" type="button" aria-label="Play">▶</button>
+      <button id="nextTrack" type="button" aria-label="Next track">›</button>
+    </div>
+    <div class="track-info">
+      <div class="track-name" id="trackName">Street Frequency — 001</div>
+    </div>
+    <div class="equalizer paused" id="equalizer" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </aside>
+
+  <footer class="footer">VOID/303 COLLECTIVE © 2026 — ALL CITY RIGHTS RESERVED</footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Cursor dot follows the pointer precisely; the trailing ring eases behind it.
+      var cursorDot = document.querySelector(".cursor-dot");
+      var cursorTrail = document.querySelector(".cursor-trail");
+      var trailX = 0;
+      var trailY = 0;
+
+      window.addEventListener("pointermove", function (event) {
+        cursorDot.style.left = event.clientX + "px";
+        cursorDot.style.top = event.clientY + "px";
+        trailX = event.clientX;
+        trailY = event.clientY;
+      });
+
+      function animateCursorTrail() {
+        var currentX = parseFloat(cursorTrail.style.left) || trailX;
+        var currentY = parseFloat(cursorTrail.style.top) || trailY;
+        cursorTrail.style.left = (currentX + (trailX - currentX) * 0.16) + "px";
+        cursorTrail.style.top = (currentY + (trailY - currentY) * 0.16) + "px";
+        window.requestAnimationFrame(animateCursorTrail);
+      }
+
+      animateCursorTrail();
+
+      document.querySelectorAll("a, button, input, textarea").forEach(function (element) {
+        element.addEventListener("mouseenter", function () {
+          cursorTrail.classList.add("active");
+        });
+        element.addEventListener("mouseleave", function () {
+          cursorTrail.classList.remove("active");
+        });
+      });
+
+      // Each pointer press creates a short neon spray ring.
+      window.addEventListener("pointerdown", function (event) {
+        for (var index = 0; index < 7; index += 1) {
+          var spray = document.createElement("span");
+          spray.className = "spray-dot";
+          spray.style.left = (event.clientX + Math.random() * 24 - 12) + "px";
+          spray.style.top = (event.clientY + Math.random() * 24 - 12) + "px";
+          spray.style.background = ["#ff007f", "#00ff66", "#00f0ff", "#fcee0a"][index % 4];
+          document.body.appendChild(spray);
+          spray.addEventListener("animationend", function () {
+            this.remove();
+          });
+        }
+      });
+
+      // The fixed background canvas renders a responsive particle network.
+      var particleCanvas = document.getElementById("particleCanvas");
+      var particleContext = particleCanvas.getContext("2d");
+      var particleWidth = 0;
+      var particleHeight = 0;
+      var particles = [];
+      var pointer = { x: -1000, y: -1000 };
+
+      function resizeParticleCanvas() {
+        var ratio = Math.min(window.devicePixelRatio || 1, 2);
+        particleWidth = window.innerWidth;
+        particleHeight = window.innerHeight;
+        particleCanvas.width = particleWidth * ratio;
+        particleCanvas.height = particleHeight * ratio;
+        particleCanvas.style.width = particleWidth + "px";
+        particleCanvas.style.height = particleHeight + "px";
+        particleContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+        var count = Math.min(100, Math.floor(particleWidth * particleHeight / 15000));
+        particles = [];
+        for (var index = 0; index < count; index += 1) {
+          particles.push({
+            x: Math.random() * particleWidth,
+            y: Math.random() * particleHeight,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+            radius: Math.random() * 1.8 + 0.5
+          });
+        }
+      }
+
+      function drawParticleNetwork() {
+        particleContext.clearRect(0, 0, particleWidth, particleHeight);
+        particles.forEach(function (particle, particleIndex) {
+          particle.x += particle.vx;
+          particle.y += particle.vy;
+          if (particle.x < 0 || particle.x > particleWidth) particle.vx *= -1;
+          if (particle.y < 0 || particle.y > particleHeight) particle.vy *= -1;
+
+          var pointerDistance = Math.hypot(particle.x - pointer.x, particle.y - pointer.y);
+          if (pointerDistance < 120) {
+            particle.x += (particle.x - pointer.x) * 0.012;
+            particle.y += (particle.y - pointer.y) * 0.012;
+          }
+
+          particleContext.beginPath();
+          particleContext.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+          particleContext.fillStyle = "rgba(0,240,255,.7)";
+          particleContext.fill();
+
+          for (var nextIndex = particleIndex + 1; nextIndex < particles.length; nextIndex += 1) {
+            var next = particles[nextIndex];
+            var distance = Math.hypot(particle.x - next.x, particle.y - next.y);
+            if (distance < 105) {
+              particleContext.beginPath();
+              particleContext.moveTo(particle.x, particle.y);
+              particleContext.lineTo(next.x, next.y);
+              particleContext.strokeStyle = "rgba(255,0,127," + ((1 - distance / 105) * 0.18) + ")";
+              particleContext.stroke();
+            }
+          }
+        });
+        window.requestAnimationFrame(drawParticleNetwork);
+      }
+
+      resizeParticleCanvas();
+      drawParticleNetwork();
+      window.addEventListener("resize", resizeParticleCanvas);
+      window.addEventListener("pointermove", function (event) {
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+      });
+
+      // Hero typewriter cycles through short underground-art phrases.
+      var typewriter = document.getElementById("typewriter");
+      var phrases = [
+        "WE PAINT THE PLACES THEY IGNORE.",
+        "COLOR OUTSIDE EVERY RULE.",
+        "STAY UNSEEN. STAY LOUD.",
+        "ART WITHOUT PERMISSION."
+      ];
+      var phraseIndex = 0;
+      var characterIndex = 0;
+      var isDeleting = false;
+
+      function typePhrase() {
+        var phrase = phrases[phraseIndex];
+        characterIndex += isDeleting ? -1 : 1;
+        typewriter.textContent = phrase.slice(0, characterIndex);
+
+        if (!isDeleting && characterIndex === phrase.length) {
+          isDeleting = true;
+          window.setTimeout(typePhrase, 1500);
+        } else if (isDeleting && characterIndex === 0) {
+          isDeleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+          window.setTimeout(typePhrase, 300);
+        } else {
+          window.setTimeout(typePhrase, isDeleting ? 35 : 70);
+        }
+      }
+
+      typePhrase();
+
+      // Drawing wall supports mouse, pen and touch through Pointer Events.
+      var wallCanvas = document.getElementById("wallCanvas");
+      var wallContext = wallCanvas.getContext("2d");
+      var isDrawing = false;
+      var wallColor = "#ff007f";
+      var previousPoint = null;
+
+      function resizeWallCanvas() {
+        var bounds = wallCanvas.getBoundingClientRect();
+        var ratio = Math.min(window.devicePixelRatio || 1, 2);
+        wallCanvas.width = Math.round(bounds.width * ratio);
+        wallCanvas.height = Math.round(bounds.height * ratio);
+        wallContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+        wallContext.fillStyle = "#f2eee3";
+        wallContext.fillRect(0, 0, bounds.width, bounds.height);
+        wallContext.lineCap = "round";
+        wallContext.lineJoin = "round";
+      }
+
+      function getWallPoint(event) {
+        var bounds = wallCanvas.getBoundingClientRect();
+        return {
+          x: event.clientX - bounds.left,
+          y: event.clientY - bounds.top
+        };
+      }
+
+      function startDrawing(event) {
+        event.preventDefault();
+        if (event.pointerId !== undefined) {
+          wallCanvas.setPointerCapture(event.pointerId);
+        }
+        isDrawing = true;
+        previousPoint = getWallPoint(event);
+      }
+
+      function continueDrawing(event) {
+        if (!isDrawing) return;
+        event.preventDefault();
+        var point = getWallPoint(event);
+        wallContext.beginPath();
+        wallContext.moveTo(previousPoint.x, previousPoint.y);
+        wallContext.lineTo(point.x, point.y);
+        wallContext.strokeStyle = wallColor;
+        wallContext.lineWidth = Number(document.getElementById("brushSize").value);
+        wallContext.shadowColor = wallColor;
+        wallContext.shadowBlur = 8;
+        wallContext.stroke();
+        wallContext.shadowBlur = 0;
+        previousPoint = point;
+      }
+
+      function stopDrawing(event) {
+        isDrawing = false;
+        previousPoint = null;
+        if (event && event.pointerId !== undefined && wallCanvas.hasPointerCapture(event.pointerId)) {
+          wallCanvas.releasePointerCapture(event.pointerId);
+        }
+      }
+
+      resizeWallCanvas();
+      wallCanvas.addEventListener("pointerdown", startDrawing);
+      wallCanvas.addEventListener("pointermove", continueDrawing);
+      wallCanvas.addEventListener("pointerup", stopDrawing);
+      wallCanvas.addEventListener("pointercancel", stopDrawing);
+      window.addEventListener("resize", resizeWallCanvas);
+
+      document.querySelectorAll(".color-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          document.querySelectorAll(".color-chip").forEach(function (item) {
+            item.classList.remove("active");
+          });
+          chip.classList.add("active");
+          wallColor = chip.dataset.color;
+        });
+      });
+
+      document.getElementById("clearWall").addEventListener("click", function () {
+        var bounds = wallCanvas.getBoundingClientRect();
+        wallContext.fillStyle = "#f2eee3";
+        wallContext.fillRect(0, 0, bounds.width, bounds.height);
+      });
+
+      // Gallery cards open a custom full-page lightbox without an external library.
+      var lightbox = document.getElementById("lightbox");
+      var lightboxContent = document.getElementById("lightboxContent");
+
+      document.querySelectorAll(".gallery-item").forEach(function (item) {
+        function openLightbox() {
+          var oldArtwork = lightboxContent.querySelector(".art");
+          if (oldArtwork) oldArtwork.remove();
+          var artwork = item.querySelector(".art").cloneNode(true);
+          lightboxContent.appendChild(artwork);
+          lightbox.classList.add("open");
+          document.body.style.overflow = "hidden";
+        }
+
+        item.addEventListener("click", openLightbox);
+        item.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openLightbox();
+          }
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", function (event) {
+        if (event.target === lightbox) closeLightbox();
+      });
+      window.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeLightbox();
+      });
+
+      // Intersection Observer highlights the active nav link as sections enter view.
+      var navLinks = document.querySelectorAll(".nav-links a");
+      var observedSections = document.querySelectorAll("header[id], section[id]");
+      var sectionObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach(function (link) {
+            link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+          });
+        });
+      }, {
+        rootMargin: "-35% 0px -55% 0px",
+        threshold: 0
+      });
+
+      observedSections.forEach(function (section) {
+        sectionObserver.observe(section);
+      });
+
+      // Stats count upward once when the section becomes visible.
+      var statsAnimated = false;
+      var statsObserver = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting || statsAnimated) return;
+        statsAnimated = true;
+        document.querySelectorAll(".stat strong").forEach(function (number) {
+          var target = Number(number.dataset.target);
+          var start = performance.now();
+          var duration = 1400;
+
+          function updateNumber(now) {
+            var progress = Math.min((now - start) / duration, 1);
+            var eased = 1 - Math.pow(1 - progress, 3);
+            number.textContent = Math.round(target * eased);
+            if (progress < 1) window.requestAnimationFrame(updateNumber);
+          }
+
+          window.requestAnimationFrame(updateNumber);
+        });
+      }, { threshold: 0.35 });
+
+      statsObserver.observe(document.getElementById("stats"));
+
+      // Contact fields receive red glow and violent shake when validation fails.
+      var contactForm = document.getElementById("contactForm");
+      contactForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var isValid = true;
+        var fields = contactForm.querySelectorAll("input, textarea");
+
+        fields.forEach(function (field) {
+          var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          var invalid = field.required && (
+            !field.value.trim() ||
+            (field.type === "email" && !emailPattern.test(field.value.trim()))
+          );
+          field.classList.toggle("invalid", invalid);
+          if (invalid) isValid = false;
+        });
+
+        if (!isValid) return;
+        var submitButton = contactForm.querySelector(".submit-button");
+        submitButton.textContent = "Signal sent ✓";
+        contactForm.reset();
+        window.setTimeout(function () {
+          submitButton.textContent = "Send the signal";
+        }, 3000);
+      });
+
+      contactForm.querySelectorAll("input, textarea").forEach(function (field) {
+        field.addEventListener("input", function () {
+          field.classList.remove("invalid");
+        });
+      });
+
+      // The bottom player is a fully interactive faux audio interface.
+      var tracks = [
+        "Street Frequency — 001",
+        "Concrete Dreams — 002",
+        "Midnight Tags — 003",
+        "Neon Alley — 004"
+      ];
+      var trackIndex = 0;
+      var isPlaying = false;
+      var playToggle = document.getElementById("playToggle");
+      var equalizer = document.getElementById("equalizer");
+      var trackName = document.getElementById("trackName");
+
+      function updatePlayer() {
+        playToggle.textContent = isPlaying ? "Ⅱ" : "▶";
+        playToggle.setAttribute("aria-label", isPlaying ? "Pause" : "Play");
+        equalizer.classList.toggle("paused", !isPlaying);
+        trackName.textContent = tracks[trackIndex];
+      }
+
+      playToggle.addEventListener("click", function () {
+        isPlaying = !isPlaying;
+        updatePlayer();
+      });
+
+      document.getElementById("previousTrack").addEventListener("click", function () {
+        trackIndex = (trackIndex - 1 + tracks.length) % tracks.length;
+        updatePlayer();
+      });
+
+      document.getElementById("nextTrack").addEventListener("click", function () {
+        trackIndex = (trackIndex + 1) % tracks.length;
+        updatePlayer();
+      });
+
+      // Five clicks on the main logo launch a full-screen paint-splash burst.
+      var splashCanvas = document.getElementById("easterCanvas");
+      var splashContext = splashCanvas.getContext("2d");
+      var splashParticles = [];
+      var logoClickCount = 0;
+
+      function resizeSplashCanvas() {
+        var ratio = Math.min(window.devicePixelRatio || 1, 2);
+        splashCanvas.width = window.innerWidth * ratio;
+        splashCanvas.height = window.innerHeight * ratio;
+        splashCanvas.style.width = window.innerWidth + "px";
+        splashCanvas.style.height = window.innerHeight + "px";
+        splashContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+      }
+
+      function createPaintSplash() {
+        var logo = document.getElementById("mainLogo");
+        var bounds = logo.getBoundingClientRect();
+        var originX = bounds.left + bounds.width / 2;
+        var originY = bounds.top + bounds.height / 2;
+        splashParticles = [];
+
+        for (var index = 0; index < 220; index += 1) {
+          var angle = Math.random() * Math.PI * 2;
+          var speed = 3 + Math.random() * 11;
+          splashParticles.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 3 + Math.random() * 16,
+            life: 45 + Math.random() * 45,
+            color: ["#ff007f", "#00ff66", "#00f0ff", "#fcee0a"][Math.floor(Math.random() * 4)]
+          });
+        }
+
+        animatePaintSplash();
+      }
+
+      function animatePaintSplash() {
+        splashContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        splashParticles = splashParticles.filter(function (particle) {
+          return particle.life > 0;
+        });
+
+        splashParticles.forEach(function (particle) {
+          particle.x += particle.vx;
+          particle.y += particle.vy;
+          particle.vy += 0.12;
+          particle.vx *= 0.985;
+          particle.life -= 1;
+          splashContext.globalAlpha = Math.max(particle.life / 70, 0);
+          splashContext.fillStyle = particle.color;
+          splashContext.beginPath();
+          splashContext.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+          splashContext.fill();
+        });
+
+        splashContext.globalAlpha = 1;
+        if (splashParticles.length) {
+          window.requestAnimationFrame(animatePaintSplash);
+        }
+      }
+
+      resizeSplashCanvas();
+      window.addEventListener("resize", resizeSplashCanvas);
+
+      document.getElementById("mainLogo").addEventListener("click", function () {
+        logoClickCount += 1;
+        if (logoClickCount >= 5) {
+          logoClickCount = 0;
+          createPaintSplash();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
