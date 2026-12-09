@@ -1,1330 +1,919 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<!doctype html>
+<html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0a0a0c">
-  <title>VOID/303 — Street Art Collective</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Permanent+Marker&family=Rubik+Glitch&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ink: #0a0a0c;
-      --paper: #f2eee3;
-      --panel: #17171b;
-      --pink: #ff007f;
-      --green: #00ff66;
-      --cyan: #00f0ff;
-      --yellow: #fcee0a;
-      --purple: #8b5cf6;
-      --muted: #aaaab2;
-      --header-height: 72px;
-      --hard-shadow: 6px 6px 0 #000;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      min-height: 100vh;
-      overflow-x: hidden;
-      color: #f7f7f2;
-      background:
-        radial-gradient(circle at 18% 12%, rgba(255, 0, 127, 0.12), transparent 22rem),
-        radial-gradient(circle at 82% 38%, rgba(0, 240, 255, 0.07), transparent 26rem),
-        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
-        var(--ink);
-      background-size: auto, auto, 26px 26px, 26px 26px, auto;
-      font-family: "Inter", Arial, sans-serif;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -4;
-      opacity: 0.12;
-      pointer-events: none;
-      background-image:
-        radial-gradient(#ffffff 0.7px, transparent 0.8px),
-        radial-gradient(#ffffff 0.5px, transparent 0.7px);
-      background-size: 13px 13px, 19px 19px;
-      background-position: 0 0, 7px 9px;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button,
-    input,
-    textarea,
-    select {
-      font: inherit;
-    }
-
-    button,
-    a,
-    input,
-    textarea {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    img,
-    canvas {
-      display: block;
-    }
-
-    #particleCanvas,
-    #easterCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-
-    #particleCanvas {
-      z-index: -2;
-    }
-
-    #easterCanvas {
-      z-index: 2200;
-    }
-
-    .cursor-dot,
-    .cursor-trail {
-      position: fixed;
-      z-index: 3000;
-      pointer-events: none;
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-    }
-
-    .cursor-dot {
-      width: 9px;
-      height: 9px;
-      background: var(--pink);
-      box-shadow: 0 0 14px var(--pink), 0 0 30px var(--pink);
-    }
-
-    .cursor-trail {
-      width: 38px;
-      height: 38px;
-      border: 2px solid var(--cyan);
-      transition: width 180ms ease, height 180ms ease, border-color 180ms ease;
-    }
-
-    .cursor-trail.active {
-      width: 58px;
-      height: 58px;
-      border-color: var(--yellow);
-    }
-
-    .spray-dot {
-      position: fixed;
-      z-index: 2999;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-      animation: sprayOut 620ms ease-out forwards;
-    }
-
-    @keyframes sprayOut {
-      to {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(8);
-      }
-    }
-
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 500;
-      height: var(--header-height);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 clamp(20px, 5vw, 76px);
-      border-bottom: 2px solid rgba(0, 240, 255, 0.75);
-      background: rgba(10, 10, 12, 0.78);
-      backdrop-filter: blur(15px);
-    }
-
-    .logo {
-      border: 0;
-      background: transparent;
-      color: var(--yellow);
-      font-family: "Bebas Neue", Impact, sans-serif;
-      font-size: 34px;
-      letter-spacing: 5px;
-      text-shadow: 3px 3px 0 var(--pink);
-      user-select: none;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: clamp(14px, 2vw, 30px);
-    }
-
-    .nav-links a {
-      position: relative;
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      right: 100%;
-      bottom: -10px;
-      left: 0;
-      height: 3px;
-      background: var(--pink);
-      transition: right 220ms ease;
-    }
-
-    .nav-links a.active::after {
-      right: 0;
-    }
-
-    .hero {
-      position: relative;
-      min-height: calc(100vh - var(--header-height));
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 70px clamp(24px, 8vw, 120px);
-      overflow: hidden;
-    }
-
-    .eyebrow {
-      margin-bottom: 18px;
-      color: var(--green);
-      font-size: clamp(11px, 1.2vw, 15px);
-      font-weight: 900;
-      letter-spacing: 8px;
-      text-transform: uppercase;
-    }
-
-    .hero-title {
-      position: relative;
-      width: max-content;
-      max-width: 100%;
-      color: transparent;
-      font-family: "Rubik Glitch", "Bebas Neue", Impact, sans-serif;
-      font-size: clamp(84px, 17vw, 230px);
-      font-weight: 900;
-      line-height: 0.78;
-      letter-spacing: -7px;
-      text-transform: uppercase;
-      -webkit-text-stroke: 2px #f7f7f2;
-      text-shadow: 9px 9px 0 var(--pink), 18px 18px 0 #000;
-    }
-
-    .hero-title::before,
-    .hero-title::after {
-      content: attr(data-text);
-      position: absolute;
-      inset: 0;
-      color: transparent;
-      -webkit-text-stroke: 2px #f7f7f2;
-      opacity: 0.72;
-    }
-
-    .hero-title::before {
-      color: var(--cyan);
-      clip-path: inset(14% 0 68% 0);
-      transform: translate(-5px, 2px);
-    }
-
-    .hero-title::after {
-      color: var(--pink);
-      clip-path: inset(66% 0 8% 0);
-      transform: translate(5px, -2px);
-    }
-
-    .typewriter {
-      min-height: 42px;
-      margin-top: 34px;
-      color: var(--cyan);
-      font-family: monospace;
-      font-size: clamp(16px, 2vw, 24px);
-      font-weight: 900;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 28px;
-    }
-
-    .brutal-button {
-      border: 3px solid #000;
-      background: var(--yellow);
-      color: #000;
-      padding: 15px 22px;
-      box-shadow: 5px 5px 0 var(--pink);
-      font-weight: 950;
-      text-transform: uppercase;
-      transition: transform 150ms ease, box-shadow 150ms ease;
-    }
-
-    .brutal-button:hover {
-      transform: translate(3px, 3px);
-      box-shadow: 2px 2px 0 var(--pink);
-    }
-
-    .scroll-indicator {
-      position: absolute;
-      right: clamp(20px, 5vw, 76px);
-      bottom: 35px;
-      width: 64px;
-      height: 64px;
-      display: grid;
-      place-items: center;
-      border: 2px solid var(--cyan);
-      border-radius: 50%;
-      color: var(--cyan);
-      animation: scrollBob 1.4s ease-in-out infinite;
-    }
-
-    @keyframes scrollBob {
-      50% {
-        transform: translateY(10px);
-      }
-    }
-
-    section {
-      position: relative;
-      padding: 110px clamp(20px, 6vw, 90px);
-    }
-
-    .section-title {
-      margin-bottom: 44px;
-      font-family: "Bebas Neue", Impact, sans-serif;
-      font-size: clamp(56px, 9vw, 112px);
-      line-height: 0.82;
-      text-transform: uppercase;
-      text-shadow: 6px 6px 0 var(--pink);
-    }
-
-    .wall-shell {
-      overflow: hidden;
-      border: 4px solid #000;
-      background: var(--paper);
-      box-shadow: 10px 10px 0 var(--cyan);
-      clip-path: polygon(0 2%, 5% 0, 12% 1.5%, 19% 0, 100% 2%, 99% 98%, 94% 100%, 6% 99%, 0 96%);
-    }
-
-    .wall-toolbar {
-      min-height: 66px;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 12px;
-      border-bottom: 3px solid #000;
-      background: #111;
-    }
-
-    .color-chip {
-      width: 36px;
-      height: 36px;
-      border: 2px solid #fff;
-      border-radius: 50%;
-      box-shadow: 3px 3px 0 #000;
-    }
-
-    .color-chip.active {
-      outline: 3px solid var(--yellow);
-      outline-offset: 3px;
-    }
-
-    #wallCanvas {
-      width: 100%;
-      height: 520px;
-      background: var(--paper);
-      touch-action: none;
-      cursor: crosshair;
-    }
-
-    .wall-tools {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-inline-start: auto;
-    }
-
-    #brushSize {
-      width: 120px;
-      accent-color: var(--pink);
-    }
-
-    .clear-wall {
-      border: 2px solid #000;
-      background: var(--pink);
-      color: #fff;
-      padding: 10px 14px;
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      grid-auto-rows: 210px;
-      gap: 16px;
-    }
-
-    .gallery-item {
-      position: relative;
-      grid-column: span 4;
-      overflow: hidden;
-      border: 3px solid #000;
-      background: var(--panel);
-      box-shadow: var(--hard-shadow);
-      cursor: pointer;
-    }
-
-    .gallery-item:nth-child(1),
-    .gallery-item:nth-child(5) {
-      grid-column: span 8;
-    }
-
-    .gallery-item:nth-child(1),
-    .gallery-item:nth-child(4) {
-      grid-row: span 2;
-    }
-
-    .art {
-      width: 100%;
-      height: 100%;
-      display: grid;
-      place-items: center;
-      font-family: "Bebas Neue", Impact, sans-serif;
-      font-size: clamp(44px, 7vw, 100px);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      transition: transform 350ms ease, filter 350ms ease;
-    }
-
-    .art-one {
-      background: linear-gradient(135deg, var(--pink) 0 35%, #18101a 35% 60%, var(--cyan) 60%);
-    }
-
-    .art-two {
-      background: repeating-linear-gradient(45deg, #111 0 12px, var(--yellow) 12px 24px);
-      color: #111;
-    }
-
-    .art-three {
-      background: radial-gradient(circle, var(--green) 0 12%, #111 13% 32%, var(--purple) 33% 52%, #111 53%);
-    }
-
-    .art-four {
-      background: conic-gradient(from 45deg, var(--pink), #111, var(--cyan), #111, var(--yellow), #111);
-    }
-
-    .art-five {
-      background: linear-gradient(160deg, #1c1c22 45%, var(--green) 46% 52%, #1c1c22 53%), #111;
-    }
-
-    .art-six {
-      background: repeating-radial-gradient(circle at 20% 80%, var(--pink) 0 8px, #111 9px 22px);
-    }
-
-    .gallery-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 22px;
-      background: linear-gradient(transparent 18%, rgba(255, 0, 127, 0.94));
-      transform: translateY(105%);
-      transition: transform 320ms ease;
-    }
-
-    .gallery-item:hover .gallery-overlay,
-    .gallery-item:focus-within .gallery-overlay {
-      transform: translateY(0);
-    }
-
-    .gallery-item:hover .art {
-      transform: scale(1.08) rotate(-1deg);
-      filter: contrast(1.3);
-    }
-
-    .gallery-overlay h3 {
-      font-size: 26px;
-      text-transform: uppercase;
-    }
-
-    .gallery-overlay p {
-      font-family: monospace;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .stat {
-      min-height: 180px;
-      display: grid;
-      place-items: center;
-      border: 3px solid #000;
-      background: #17171a;
-      box-shadow: 7px 7px 0 var(--cyan);
-      text-align: center;
-    }
-
-    .stat strong {
-      color: var(--yellow);
-      font-family: "Bebas Neue", Impact, sans-serif;
-      font-size: clamp(58px, 8vw, 98px);
-    }
-
-    .stat span {
-      color: var(--pink);
-      font-weight: 900;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 30px;
-    }
-
-    .contact-copy {
-      padding: 20px 0;
-    }
-
-    .contact-copy p {
-      max-width: 520px;
-      color: #bbb;
-      line-height: 1.8;
-    }
-
-    .contact-form {
-      display: grid;
-      gap: 14px;
-      padding: 24px;
-      border: 3px solid #000;
-      background: #17171a;
-      box-shadow: 8px 8px 0 var(--pink);
-    }
-
-    .field {
-      display: grid;
-      gap: 8px;
-    }
-
-    .field label {
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-
-    .field input,
-    .field textarea {
-      width: 100%;
-      border: 3px solid #444;
-      outline: none;
-      background: #0a0a0c;
-      color: #fff;
-      padding: 14px;
-      resize: vertical;
-    }
-
-    .field input:focus,
-    .field textarea:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
-    }
-
-    .field input.invalid,
-    .field textarea.invalid {
-      border-color: #ff1744;
-      box-shadow: 0 0 18px #ff1744;
-      animation: violentShake 320ms linear 2;
-    }
-
-    @keyframes violentShake {
-      25% { transform: translateX(-8px); }
-      50% { transform: translateX(8px); }
-      75% { transform: translateX(-5px); }
-    }
-
-    .submit-button {
-      border: 3px solid #000;
-      background: var(--green);
-      color: #000;
-      padding: 15px;
-      font-weight: 950;
-      text-transform: uppercase;
-    }
-
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      display: none;
-      place-items: center;
-      background: rgba(0, 0, 0, 0.92);
-      padding: 30px;
-    }
-
-    .lightbox.open {
-      display: grid;
-    }
-
-    .lightbox-content {
-      position: relative;
-      width: min(900px, 92vw);
-      height: min(620px, 78vh);
-      border: 4px solid var(--cyan);
-      box-shadow: 10px 10px 0 var(--pink);
-    }
-
-    .lightbox-content .art {
-      font-size: clamp(70px, 16vw, 180px);
-    }
-
-    .lightbox-close {
-      position: absolute;
-      right: -18px;
-      top: -18px;
-      z-index: 2;
-      width: 44px;
-      height: 44px;
-      border: 3px solid #000;
-      background: var(--yellow);
-      font-size: 24px;
-      font-weight: 900;
-    }
-
-    .player {
-      position: fixed;
-      left: 50%;
-      bottom: 12px;
-      z-index: 700;
-      width: min(720px, calc(100vw - 24px));
-      height: 68px;
-      transform: translateX(-50%);
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 14px;
-      padding: 8px 14px;
-      border: 2px solid var(--cyan);
-      background: rgba(10, 10, 12, 0.94);
-      backdrop-filter: blur(12px);
-      box-shadow: 5px 5px 0 var(--pink);
-    }
-
-    .track-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .track-controls button {
-      width: 38px;
-      height: 38px;
-      border: 2px solid #000;
-      background: var(--yellow);
-    }
-
-    .track-info {
-      min-width: 0;
-    }
-
-    .track-name {
-      overflow: hidden;
-      font-weight: 900;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .equalizer {
-      height: 38px;
-      display: flex;
-      align-items: flex-end;
-      gap: 3px;
-    }
-
-    .equalizer i {
-      width: 4px;
-      height: 20%;
-      background: var(--green);
-      animation: equalize 700ms ease-in-out infinite alternate;
-    }
-
-    .equalizer i:nth-child(2) { animation-delay: -200ms; }
-    .equalizer i:nth-child(3) { animation-delay: -450ms; }
-    .equalizer i:nth-child(4) { animation-delay: -100ms; }
-    .equalizer i:nth-child(5) { animation-delay: -350ms; }
-    .equalizer.paused i { animation-play-state: paused; }
-
-    @keyframes equalize {
-      from { height: 15%; }
-      to { height: 95%; }
-    }
-
-    .footer {
-      padding: 50px 20px 110px;
-      color: #777;
-      text-align: center;
-    }
-
-    @media (max-width: 900px) {
-      .nav-links { display: none; }
-      .hero { padding-inline: 24px; }
-      .hero-title { letter-spacing: -3px; }
-      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-      .gallery-item,
-      .gallery-item:nth-child(1),
-      .gallery-item:nth-child(5) { grid-column: span 1; }
-      .gallery-item:nth-child(1),
-      .gallery-item:nth-child(4) { grid-row: span 1; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .contact-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 560px) {
-      :root { --header-height: 62px; }
-      .hero { min-height: calc(100vh - var(--header-height)); }
-      .hero-title { font-size: clamp(70px, 24vw, 120px); }
-      .scroll-indicator { display: none; }
-      section { padding: 72px 16px; }
-      #wallCanvas { height: 420px; }
-      .wall-tools { width: 100%; margin-inline-start: 0; }
-      #brushSize { flex: 1; }
-      .gallery-grid { grid-template-columns: 1fr; }
-      .gallery-item { grid-column: span 1 !important; }
-      .stats-grid { grid-template-columns: 1fr 1fr; }
-      .stat { min-height: 140px; }
-      .player { height: 60px; }
-      .cursor-dot,
-      .cursor-trail { display: none; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<title>OnyxPrime — Life OS & Gamification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   1. DESIGN SYSTEM & VARIABLES
+   ========================================================================== */
+:root {
+  --bg: #050505;
+  --surface: rgba(22, 22, 28, 0.6);
+  --surface-hover: rgba(38, 38, 48, 0.8);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(251, 191, 36, 0.3);
+  
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  
+  --gold: #fbbf24;
+  --gold-glow: rgba(251, 191, 36, 0.4);
+  --violet: #8b5cf6;
+  --violet-glow: rgba(139, 92, 246, 0.4);
+  --cyan: #22d3ee;
+  --danger: #ef4444;
+  --success: #10b981;
+  
+  --font-fa: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+  --font-en: 'Outfit', system-ui, sans-serif;
+  
+  --spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --surface: rgba(255, 255, 255, 0.7);
+  --surface-hover: rgba(255, 255, 255, 0.9);
+  --border: rgba(0, 0, 0, 0.08);
+  --border-glow: rgba(217, 119, 6, 0.3);
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --gold: #d97706;
+  --violet: #6d28d9;
+  --cyan: #0891b2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: var(--font-fa);
+  background-color: var(--bg);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s var(--smooth), color 0.4s var(--smooth);
+}
+
+/* ==========================================================================
+   2. BACKGROUND & BOOT SCREEN
+   ========================================================================== */
+.bg-mesh {
+  position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none;
+}
+.bg-mesh::before, .bg-mesh::after {
+  content: ''; position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.1;
+  animation: breathe 15s infinite alternate ease-in-out;
+}
+.bg-mesh::before { width: 70vw; height: 70vw; background: var(--gold); top: -15%; right: -15%; }
+.bg-mesh::after { width: 60vw; height: 60vw; background: var(--violet); bottom: -15%; left: -15%; animation-delay: -7s; }
+@keyframes breathe { 0% { transform: scale(1) translate(0, 0); } 100% { transform: scale(1.2) translate(-5%, 5%); } }
+
+#boot-screen {
+  position: fixed; inset: 0; background: var(--bg); z-index: 99999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: opacity 0.8s var(--smooth), visibility 0.8s var(--smooth);
+}
+#boot-screen.hidden { opacity: 0; visibility: hidden; }
+.boot-logo { font-family: var(--font-en); font-size: 42px; font-weight: 900; letter-spacing: 4px; margin-bottom: 20px; }
+.boot-logo span { color: var(--gold); text-shadow: 0 0 30px var(--gold-glow); }
+.boot-bar-bg { width: 250px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+.boot-bar { height: 100%; width: 0%; background: var(--gold); box-shadow: 0 0 15px var(--gold); animation: load 1.5s var(--smooth) forwards; }
+@keyframes load { 0% { width: 0%; } 100% { width: 100%; } }
+
+/* ==========================================================================
+   3. APP LAYOUT & NAVIGATION
+   ========================================================================== */
+.app-container { max-width: 1000px; margin: 0 auto; padding: 0 16px 100px; position: relative; z-index: 10; }
+
+header {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 16px; margin: 0 -16px 20px;
+  background: rgba(var(--bg), 0.7); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+}
+.brand h1 { font-family: var(--font-en); font-size: 24px; font-weight: 900; letter-spacing: 1px; }
+.brand h1 span { color: var(--gold); text-shadow: 0 0 20px var(--gold-glow); }
+.hdr-actions { display: flex; gap: 12px; align-items: center; }
+.clock-box { text-align: left; }
+.clock-time { font-family: var(--font-en); font-size: 18px; font-weight: 800; }
+.clock-date { font-size: 10px; color: var(--gold); font-weight: 700; }
+.icon-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text-main); width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; cursor: pointer; transition: 0.2s; font-size: 18px; }
+.icon-btn:hover { background: var(--surface-hover); transform: scale(1.05); }
+
+.tabs-wrapper { position: relative; margin-bottom: 24px; overflow: hidden; }
+.tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none; scroll-behavior: smooth; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex: 0 0 auto; padding: 10px 20px; font-size: 13px; font-weight: 700;
+  background: var(--surface); color: var(--text-muted); border: 1px solid var(--border);
+  border-radius: 12px; transition: all 0.3s var(--spring); cursor: pointer; font-family: var(--font-fa);
+}
+.tab-btn.active { background: var(--gold); color: #000; border-color: var(--gold); box-shadow: 0 4px 15px var(--gold-glow); transform: translateY(-2px); }
+
+/* ==========================================================================
+   4. VIEWS & GRIDS
+   ========================================================================== */
+.view { display: none; animation: fadeSlide 0.4s var(--smooth); }
+.view.active { display: block; }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.bento-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.bento-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 600px) { .bento-grid, .bento-grid-3 { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--surface); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border); border-radius: 24px; padding: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.05);
+  position: relative; overflow: hidden; will-change: transform;
+  transition: transform 0.15s var(--smooth), border-color 0.3s, box-shadow 0.3s;
+  transform-style: preserve-3d;
+}
+.card.col-span-2 { grid-column: span 2; }
+@media (max-width: 600px) { .card.col-span-2 { grid-column: span 1; } }
+.card:hover { border-color: var(--border-glow); box-shadow: 0 15px 40px rgba(0,0,0,0.3), 0 0 30px rgba(251,191,36,0.05); }
+.card::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(800px circle at var(--x, 0) var(--y, 0), rgba(251, 191, 36, 0.08), transparent 40%);
+  opacity: 0; transition: opacity 0.3s; z-index: 1;
+}
+.card:hover::before { opacity: 1; }
+.card-content { position: relative; z-index: 2; transform: translateZ(30px); }
+.card-title { font-size: 14px; font-weight: 800; color: var(--text-muted); margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; text-transform: uppercase; letter-spacing: 1px; }
+
+/* ==========================================================================
+   5. COMPONENTS (Inputs, Buttons, Lists)
+   ========================================================================== */
+.input-group { display: flex; gap: 8px; margin-bottom: 16px; }
+input[type="text"], input[type="date"], textarea, select {
+  width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--border);
+  color: var(--text-main); padding: 12px 16px; border-radius: 12px;
+  font-family: var(--font-fa); font-size: 14px; transition: 0.3s;
+}
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 15px var(--gold-glow); }
+.btn {
+  padding: 12px 20px; border-radius: 12px; border: none; font-weight: 800; font-size: 14px;
+  cursor: pointer; transition: 0.2s var(--spring); font-family: var(--font-fa);
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-gold { background: var(--gold); color: #000; box-shadow: 0 4px 15px var(--gold-glow); }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 20px var(--gold-glow); }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
+.btn-outline:hover { background: var(--surface-hover); }
+
+.list-item { display: flex; align-items: center; gap: 12px; padding: 14px; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 10px; transition: 0.3s; }
+.list-item:hover { background: rgba(255,255,255,0.05); transform: translateX(-4px); }
+.checkbox { width: 24px; height: 24px; border: 2px solid var(--text-muted); border-radius: 8px; cursor: pointer; display: grid; place-items: center; flex-shrink: 0; transition: 0.3s var(--spring); }
+.checkbox svg { width: 14px; height: 14px; stroke: #000; stroke-width: 3; fill: none; opacity: 0; transform: scale(0.5); transition: 0.3s; }
+.checkbox.done { background: var(--gold); border-color: var(--gold); }
+.checkbox.done svg { opacity: 1; transform: scale(1); }
+.item-content { flex: 1; }
+.item-title { font-size: 15px; font-weight: 700; transition: 0.3s; }
+.item-title.done { text-decoration: line-through; color: var(--text-muted); }
+.del-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px; transition: 0.2s; }
+.del-btn:hover { color: var(--danger); transform: scale(1.2); }
+
+/* ==========================================================================
+   6. GAMIFICATION (XP, Levels, Badges)
+   ========================================================================== */
+.xp-bar-container { width: 100%; height: 12px; background: rgba(0,0,0,0.5); border-radius: 6px; overflow: hidden; margin: 10px 0; position: relative; }
+.xp-bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold), #f59e0b); width: 0%; transition: width 0.5s var(--smooth); box-shadow: 0 0 10px var(--gold-glow); }
+.badge-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 15px; }
+.badge { width: 100%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,0.05); border: 2px dashed var(--border); display: grid; place-items: center; font-size: 24px; filter: grayscale(1); opacity: 0.4; transition: 0.3s; }
+.badge.unlocked { filter: grayscale(0); opacity: 1; border: 2px solid var(--gold); box-shadow: 0 0 15px var(--gold-glow); background: rgba(251, 191, 36, 0.1); }
+
+/* ==========================================================================
+   7. FOCUS TIMER & ANALYTICS
+   ========================================================================== */
+.timer-box { text-align: center; padding: 20px 0; }
+.timer-svg { transform: rotate(-90deg); width: 200px; height: 200px; }
+.timer-ring { stroke: var(--gold); fill: none; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 565; stroke-dashoffset: 0; transition: stroke-dashoffset 1s linear; filter: drop-shadow(0 0 12px var(--gold-glow)); }
+.timer-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-family: var(--font-en); font-size: 48px; font-weight: 900; font-variant-numeric: tabular-nums; }
+
+.chart-container { display: flex; align-items: flex-end; gap: 8px; height: 150px; padding-top: 20px; border-bottom: 2px solid var(--border); }
+.chart-bar { flex: 1; background: var(--surface-hover); border-radius: 8px 8px 0 0; transition: height 0.5s var(--smooth); position: relative; }
+.chart-bar:hover { background: var(--gold); }
+.chart-label { position: absolute; bottom: -25px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--text-muted); }
+
+/* Toast */
+.toast { position: fixed; bottom: 30px; left: 50%; transform: translate(-50%, 100px); background: var(--gold); color: #000; padding: 12px 24px; border-radius: 12px; font-weight: 800; font-size: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 9999; transition: 0.4s var(--spring); opacity: 0; pointer-events: none; }
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+</style>
 </head>
 <body>
-  <canvas id="particleCanvas" aria-hidden="true"></canvas>
-  <canvas id="easterCanvas" aria-hidden="true"></canvas>
-  <div class="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-trail" aria-hidden="true"></div>
 
-  <nav class="nav" aria-label="Main navigation">
-    <button class="logo" id="mainLogo" type="button" aria-label="VOID 303 home">VOID/303</button>
-    <div class="nav-links">
-      <a class="active" href="#home">Home</a>
-      <a href="#wall">Wall</a>
-      <a href="#work">Work</a>
-      <a href="#stats">Stats</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
+<div class="bg-mesh"></div>
 
-  <header class="hero" id="home">
-    <div class="eyebrow">Unauthorized visual culture</div>
-    <h1 class="hero-title" data-text="NOISE">NOISE</h1>
-    <div class="typewriter" id="typewriter" aria-live="polite"></div>
-    <div class="hero-actions">
-      <a class="brutal-button" href="#wall">Paint the wall</a>
-      <a class="brutal-button" href="#work" style="background: var(--cyan)">View work</a>
+<div id="boot-screen">
+  <div class="boot-logo">ONYX<span>PRIME</span></div>
+  <div class="boot-bar-bg"><div class="boot-bar"></div></div>
+</div>
+
+<div class="app-container">
+  <header>
+    <div class="brand"><h1><span>Onyx</span>Prime</h1></div>
+    <div class="hdr-actions">
+      <div class="clock-box">
+        <div class="clock-time" id="clock-time">00:00</div>
+        <div class="clock-date" id="clock-date">—</div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="تغییر تم">🌙</button>
     </div>
-    <a class="scroll-indicator" href="#wall" aria-label="Scroll to graffiti wall">↓</a>
   </header>
 
-  <main>
-    <section id="wall">
-      <h2 class="section-title">Graffiti<br>Wall</h2>
-      <div class="wall-shell">
-        <div class="wall-toolbar">
-          <button class="color-chip active" type="button" data-color="#ff007f" style="background:#ff007f" aria-label="Pink spray color"></button>
-          <button class="color-chip" type="button" data-color="#00ff66" style="background:#00ff66" aria-label="Green spray color"></button>
-          <button class="color-chip" type="button" data-color="#00f0ff" style="background:#00f0ff" aria-label="Cyan spray color"></button>
-          <button class="color-chip" type="button" data-color="#fcee0a" style="background:#fcee0a" aria-label="Yellow spray color"></button>
-          <div class="wall-tools">
-            <label for="brushSize">SIZE</label>
-            <input id="brushSize" type="range" min="2" max="40" value="12">
-            <button class="clear-wall" id="clearWall" type="button">Clear Wall</button>
-          </div>
-        </div>
-        <canvas id="wallCanvas" aria-label="Interactive graffiti drawing canvas"></canvas>
-      </div>
-    </section>
-
-    <section id="work">
-      <h2 class="section-title">Selected<br>Chaos</h2>
-      <div class="gallery-grid">
-        <article class="gallery-item" tabindex="0">
-          <div class="art art-one">NEON</div>
-          <div class="gallery-overlay"><h3>Neon Riot</h3><p>Cyber district / 2026</p></div>
-        </article>
-        <article class="gallery-item" tabindex="0">
-          <div class="art art-two">VOLT</div>
-          <div class="gallery-overlay"><h3>Voltage</h3><p>Industrial district</p></div>
-        </article>
-        <article class="gallery-item" tabindex="0">
-          <div class="art art-three">VOID</div>
-          <div class="gallery-overlay"><h3>Black Hole</h3><p>Archive No. 014</p></div>
-        </article>
-        <article class="gallery-item" tabindex="0">
-          <div class="art art-four">RAW</div>
-          <div class="gallery-overlay"><h3>Raw Matter</h3><p>Concrete series</p></div>
-        </article>
-        <article class="gallery-item" tabindex="0">
-          <div class="art art-five">CTRL</div>
-          <div class="gallery-overlay"><h3>CTRL_</h3><p>Digital intervention</p></div>
-        </article>
-        <article class="gallery-item" tabindex="0">
-          <div class="art art-six">SIN</div>
-          <div class="gallery-overlay"><h3>Sin City</h3><p>Night walls</p></div>
-        </article>
-      </div>
-    </section>
-
-    <section id="stats">
-      <h2 class="section-title">Street<br>Numbers</h2>
-      <div class="stats-grid">
-        <div class="stat"><strong data-target="100">0</strong><span>Walls</span></div>
-        <div class="stat"><strong data-target="42">0</strong><span>Cities</span></div>
-        <div class="stat"><strong data-target="250">0</strong><span>Canisters</span></div>
-        <div class="stat"><strong data-target="18">0</strong><span>Artists</span></div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <h2 class="section-title">Get In<br>Touch</h2>
-      <div class="contact-grid">
-        <div class="contact-copy">
-          <p>Got a wall, an idea, or a beautiful mess that needs attention? Send a signal to the collective.</p>
-        </div>
-        <form class="contact-form" id="contactForm" novalidate>
-          <div class="field">
-            <label for="name">Name</label>
-            <input id="name" name="name" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" required>
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" required></textarea>
-          </div>
-          <button class="submit-button" type="submit">Send the signal</button>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork preview">
-    <div class="lightbox-content" id="lightboxContent">
-      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close preview">×</button>
-    </div>
+  <div class="tabs-wrapper">
+    <nav class="tabs" id="tabs">
+      <button class="tab-btn active" data-view="dashboard">داشبورد</button>
+      <button class="tab-btn" data-view="tasks">مأموریت‌ها</button>
+      <button class="tab-btn" data-view="habits">عادت‌ها</button>
+      <button class="tab-btn" data-view="focus">تمرکز</button>
+      <button class="tab-btn" data-view="analytics">آمار و تحلیل</button>
+      <button class="tab-btn" data-view="profile">پروفایل و نشان‌ها</button>
+      <button class="tab-btn" data-view="settings">تنظیمات</button>
+    </nav>
   </div>
 
-  <aside class="player" aria-label="Music player">
-    <div class="track-controls">
-      <button id="previousTrack" type="button" aria-label="Previous track">‹</button>
-      <button id="playToggle" type="button" aria-label="Play">▶</button>
-      <button id="nextTrack" type="button" aria-label="Next track">›</button>
+  <!-- 1. DASHBOARD VIEW -->
+  <section class="view active" id="v-dashboard">
+    <div class="bento-grid">
+      <div class="card col-span-2 tilt">
+        <div class="card-content" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;">
+          <div>
+            <div class="card-title">سیستم آماده است</div>
+            <h2 style="font-size:24px; font-weight:900;" id="dash-greeting">سلام رفیق.</h2>
+            <p style="color:var(--text-muted); font-size:13px;">امروز چه چیزی رو قراره فتح کنی؟</p>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:var(--font-en); font-size:12px; color:var(--gold); font-weight:800;">LEVEL <span id="user-level">1</span></div>
+            <div style="font-family:var(--font-en); font-size:36px; font-weight:900; color:var(--gold);" id="user-xp">0 XP</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card tilt">
+        <div class="card-content">
+          <div class="card-title">✅ مأموریت‌های امروز</div>
+          <div style="font-family:var(--font-en); font-size:36px; font-weight:900; color:var(--gold);" id="dash-tasks-count">0</div>
+          <div id="dash-task-list" style="margin-top:15px;"></div>
+        </div>
+      </div>
+
+      <div class="card tilt">
+        <div class="card-content">
+          <div class="card-title">🔥 عادت‌ها</div>
+          <div style="font-family:var(--font-en); font-size:36px; font-weight:900; color:var(--violet);" id="dash-habits-count">0</div>
+          <div id="dash-habit-list" style="margin-top:15px;"></div>
+        </div>
+      </div>
     </div>
-    <div class="track-info">
-      <div class="track-name" id="trackName">Street Frequency — 001</div>
+  </section>
+
+  <!-- 2. TASKS VIEW -->
+  <section class="view" id="v-tasks">
+    <div class="card tilt">
+      <div class="card-content">
+        <div class="card-title">مدیریت مأموریت‌ها <span style="font-size:11px; color:var(--gold);">+۱۰ XP برای هر تسک</span></div>
+        <div class="input-group" style="flex-wrap:wrap;">
+          <input type="text" id="task-input" placeholder="مأموریت جدید..." style="flex:1; min-width:200px;">
+          <select id="task-priority" style="width:120px;">
+            <option value="high">🔴 اولویت بالا</option>
+            <option value="med" selected>🟡 متوسط</option>
+            <option value="low">🟢 پایین</option>
+          </select>
+          <button class="btn btn-gold" id="task-add">افزودن</button>
+        </div>
+        <div id="task-list"></div>
+      </div>
     </div>
-    <div class="equalizer paused" id="equalizer" aria-hidden="true">
-      <i></i><i></i><i></i><i></i><i></i>
+  </section>
+
+  <!-- 3. HABITS VIEW -->
+  <section class="view" id="v-habits">
+    <div class="card tilt">
+      <div class="card-content">
+        <div class="card-title">پروتکل‌های روزانه <span style="font-size:11px; color:var(--gold);">+۱۵ XP برای هر عادت</span></div>
+        <div class="input-group">
+          <input type="text" id="habit-input" placeholder="عادت جدید..." autocomplete="off">
+          <button class="btn btn-gold" id="habit-add">افزودن</button>
+        </div>
+        <div id="habit-list"></div>
+      </div>
     </div>
-  </aside>
+  </section>
 
-  <footer class="footer">VOID/303 COLLECTIVE © 2026 — ALL CITY RIGHTS RESERVED</footer>
+  <!-- 4. FOCUS VIEW -->
+  <section class="view" id="v-focus">
+    <div class="card tilt">
+      <div class="card-content timer-box">
+        <div class="card-title" style="justify-content:center;">تمرکز عمیق (پومودورو)</div>
+        <div style="position:relative; width:200px; height:200px; margin:20px auto;">
+          <svg class="timer-svg"><circle class="ring-bg" cx="100" cy="100" r="90" stroke="rgba(255,255,255,0.05)" stroke-width="6" fill="none"></circle><circle class="timer-ring" id="timer-ring" cx="100" cy="100" r="90"></circle></svg>
+          <div class="timer-text" id="focus-clock">25:00</div>
+        </div>
+        <div style="display:flex; gap:12px;">
+          <button class="btn btn-gold" id="focus-toggle" style="flex:1;">شروع (+۲۵ XP)</button>
+          <button class="btn btn-outline" id="focus-reset" style="flex:1;">ریست</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <script>
-    (function () {
-      "use strict";
+  <!-- 5. ANALYTICS VIEW -->
+  <section class="view" id="v-analytics">
+    <div class="card tilt">
+      <div class="card-content">
+        <div class="card-title">آمار عملکرد شما (۷ روز اخیر)</div>
+        <div class="chart-container" id="chart-container">
+          <!-- Bars injected via JS -->
+        </div>
+        <div style="margin-top:40px; display:flex; justify-content:space-between;">
+          <div>
+            <div style="font-size:12px; color:var(--text-muted);">نرخ تکمیل تسک‌ها</div>
+            <div style="font-family:var(--font-en); font-size:24px; font-weight:900; color:var(--cyan);" id="stat-task-rate">0%</div>
+          </div>
+          <div>
+            <div style="font-size:12px; color:var(--text-muted);">مجموع جلسات تمرکز</div>
+            <div style="font-family:var(--font-en); font-size:24px; font-weight:900; color:var(--violet);" id="stat-focus-total">0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      // Cursor dot follows the pointer precisely; the trailing ring eases behind it.
-      var cursorDot = document.querySelector(".cursor-dot");
-      var cursorTrail = document.querySelector(".cursor-trail");
-      var trailX = 0;
-      var trailY = 0;
+  <!-- 6. PROFILE VIEW -->
+  <section class="view" id="v-profile">
+    <div class="card tilt">
+      <div class="card-content">
+        <div class="card-title">پروفایل کاربری</div>
+        <div style="text-align:center; margin-bottom:20px;">
+          <div style="width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg, var(--gold), var(--violet)); margin:0 auto 10px; display:grid; place-items:center; font-size:36px;">👑</div>
+          <h2 style="font-size:20px; font-weight:900;">فرمانده</h2>
+          <div style="color:var(--gold); font-family:var(--font-en); font-weight:800;">Level <span id="profile-level">1</span></div>
+          <div class="xp-bar-container"><div class="xp-bar-fill" id="profile-xp-bar"></div></div>
+          <div style="font-size:11px; color:var(--text-muted);"><span id="profile-xp-current">0</span> / <span id="profile-xp-next">100</span> XP</div>
+        </div>
+        
+        <div class="card-title" style="margin-top:30px;">نشان‌های افتخار</div>
+        <div class="badge-grid">
+          <div class="badge" id="badge-first-task" title="اولین مأموریت">🎯</div>
+          <div class="badge" id="badge-streak-3" title="۳ روز استریک عادت">🔥</div>
+          <div class="badge" id="badge-focus-1" title="اولین تمرکز کامل">⏱</div>
+          <div class="badge" id="badge-level-5" title="رسیدن به لول ۵">⭐</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      window.addEventListener("pointermove", function (event) {
-        cursorDot.style.left = event.clientX + "px";
-        cursorDot.style.top = event.clientY + "px";
-        trailX = event.clientX;
-        trailY = event.clientY;
-      });
+  <!-- 7. SETTINGS VIEW -->
+  <section class="view" id="v-settings">
+    <div class="card tilt">
+      <div class="card-content">
+        <div class="card-title">تنظیمات و داده‌ها</div>
+        <div style="display:flex; flex-direction:column; gap:12px; margin-top:20px;">
+          <button class="btn btn-outline" id="export-data">📤 دانلود پشتیبان (JSON)</button>
+          <label class="btn btn-outline" style="cursor:pointer;">📥 بازیابی از فایل<input type="file" id="import-data" accept=".json" style="display:none;"></label>
+          <button class="btn btn-outline" id="reset-data" style="color:var(--danger); border-color:var(--danger);">⚠️ پاک کردن کل داده‌ها</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
 
-      function animateCursorTrail() {
-        var currentX = parseFloat(cursorTrail.style.left) || trailX;
-        var currentY = parseFloat(cursorTrail.style.top) || trailY;
-        cursorTrail.style.left = (currentX + (trailX - currentX) * 0.16) + "px";
-        cursorTrail.style.top = (currentY + (trailY - currentY) * 0.16) + "px";
-        window.requestAnimationFrame(animateCursorTrail);
-      }
+<div class="toast" id="toast">پیام</div>
 
-      animateCursorTrail();
+<script>
+(function(){
+'use strict';
 
-      document.querySelectorAll("a, button, input, textarea").forEach(function (element) {
-        element.addEventListener("mouseenter", function () {
-          cursorTrail.classList.add("active");
-        });
-        element.addEventListener("mouseleave", function () {
-          cursorTrail.classList.remove("active");
-        });
-      });
+// ==========================================================================
+// 1. STATE & STORAGE (The Core Engine)
+// ==========================================================================
+const STORAGE_KEY = 'onyx_prime_v8';
+const DEFAULT_STATE = {
+  tasks: [],
+  habits: [],
+  stats: { xp: 0, level: 1, focusSessions: 0 },
+  history: {}, // For analytics { '2024-05-10': { tasksDone: 2, focusMins: 50 } }
+  badges: { firstTask: false, streak3: false, focus1: false, level5: false },
+  settings: { theme: 'dark' },
+  timer: { end: null, duration: 1500 }
+};
 
-      // Each pointer press creates a short neon spray ring.
-      window.addEventListener("pointerdown", function (event) {
-        for (var index = 0; index < 7; index += 1) {
-          var spray = document.createElement("span");
-          spray.className = "spray-dot";
-          spray.style.left = (event.clientX + Math.random() * 24 - 12) + "px";
-          spray.style.top = (event.clientY + Math.random() * 24 - 12) + "px";
-          spray.style.background = ["#ff007f", "#00ff66", "#00f0ff", "#fcee0a"][index % 4];
-          document.body.appendChild(spray);
-          spray.addEventListener("animationend", function () {
-            this.remove();
-          });
+let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) state = Object.assign(state, JSON.parse(saved));
+  } catch (e) { console.warn('Load failed', e); }
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } 
+  catch (e) { showToast('خطا در ذخیره‌سازی'); }
+}
+
+function generateId() { return Math.random().toString(36).substr(2, 9); }
+function getTodayKey() { return new Date().toISOString().split('T')[0]; }
+function escapeHTML(str) { return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+// ==========================================================================
+// 2. AUDIO ENGINE (Web Audio API for UI sounds)
+// ==========================================================================
+let audioCtx;
+function playSound(type) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    
+    if (type === 'click') {
+      osc.type = 'sine'; osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.1);
+      gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.1);
+    } else if (type === 'levelup') {
+      osc.type = 'triangle'; 
+      osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+      osc.frequency.setValueAtTime(554, audioCtx.currentTime + 0.1);
+      osc.frequency.setValueAtTime(659, audioCtx.currentTime + 0.2);
+      osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.3);
+      gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.5);
+    }
+  } catch(e){}
+}
+
+// ==========================================================================
+// 3. GAMIFICATION ENGINE (XP, Levels, Badges)
+// ==========================================================================
+function addXP(amount) {
+  state.stats.xp += amount;
+  const xpForNextLevel = state.stats.level * 100;
+  
+  if (state.stats.xp >= xpForNextLevel) {
+    state.stats.level++;
+    state.stats.xp -= xpForNextLevel;
+    playSound('levelup');
+    showToast(`🎉 تبریک! شما به Level ${state.stats.level} رسیدید!`);
+    checkBadges();
+  }
+  saveState();
+  updateProfileUI();
+}
+
+function checkBadges() {
+  if (state.tasks.some(t => t.done) && !state.badges.firstTask) {
+    state.badges.firstTask = true;
+  }
+  if (state.stats.focusSessions >= 1 && !state.badges.focus1) {
+    state.badges.focus1 = true;
+  }
+  if (state.stats.level >= 5 && !state.badges.level5) {
+    state.badges.level5 = true;
+  }
+  saveState();
+}
+
+function updateProfileUI() {
+  const level = state.stats.level;
+  const xp = state.stats.xp;
+  const nextXp = level * 100;
+  const pct = Math.min(100, (xp / nextXp) * 100);
+  
+  document.getElementById('user-level').textContent = level;
+  document.getElementById('user-xp').textContent = xp + ' XP';
+  
+  document.getElementById('profile-level').textContent = level;
+  document.getElementById('profile-xp-current').textContent = xp;
+  document.getElementById('profile-xp-next').textContent = nextXp;
+  document.getElementById('profile-xp-bar').style.width = pct + '%';
+  
+  if (state.badges.firstTask) document.getElementById('badge-first-task').classList.add('unlocked');
+  if (state.badges.focus1) document.getElementById('badge-focus-1').classList.add('unlocked');
+  if (state.badges.level5) document.getElementById('badge-level-5').classList.add('unlocked');
+}
+
+// ==========================================================================
+// 4. TASKS MODULE
+// ==========================================================================
+function initTasks() {
+  const input = document.getElementById('task-input');
+  const priority = document.getElementById('task-priority');
+  const btn = document.getElementById('task-add');
+  
+  const addTask = () => {
+    const text = input.value.trim();
+    if (!text) return;
+    state.tasks.unshift({ id: generateId(), title: text, done: false, priority: priority.value, date: getTodayKey() });
+    input.value = '';
+    saveState();
+    renderTasks();
+    renderDashboard();
+    playSound('click');
+  };
+  
+  btn.onclick = addTask;
+  input.onkeypress = (e) => { if (e.key === 'Enter') addTask(); };
+  
+  document.getElementById('task-list').onclick = (e) => {
+    const item = e.target.closest('.list-item');
+    if (!item) return;
+    const id = item.dataset.id;
+    
+    if (e.target.closest('.checkbox')) {
+      const task = state.tasks.find(t => t.id === id);
+      if (task) { 
+        task.done = !task.done; 
+        if (task.done) {
+          addXP(10); // Reward for completing
+          if (!state.history[getTodayKey()]) state.history[getTodayKey()] = { tasksDone: 0, focusMins: 0 };
+          state.history[getTodayKey()].tasksDone++;
         }
-      });
-
-      // The fixed background canvas renders a responsive particle network.
-      var particleCanvas = document.getElementById("particleCanvas");
-      var particleContext = particleCanvas.getContext("2d");
-      var particleWidth = 0;
-      var particleHeight = 0;
-      var particles = [];
-      var pointer = { x: -1000, y: -1000 };
-
-      function resizeParticleCanvas() {
-        var ratio = Math.min(window.devicePixelRatio || 1, 2);
-        particleWidth = window.innerWidth;
-        particleHeight = window.innerHeight;
-        particleCanvas.width = particleWidth * ratio;
-        particleCanvas.height = particleHeight * ratio;
-        particleCanvas.style.width = particleWidth + "px";
-        particleCanvas.style.height = particleHeight + "px";
-        particleContext.setTransform(ratio, 0, 0, ratio, 0, 0);
-        var count = Math.min(100, Math.floor(particleWidth * particleHeight / 15000));
-        particles = [];
-        for (var index = 0; index < count; index += 1) {
-          particles.push({
-            x: Math.random() * particleWidth,
-            y: Math.random() * particleHeight,
-            vx: (Math.random() - 0.5) * 0.35,
-            vy: (Math.random() - 0.5) * 0.35,
-            radius: Math.random() * 1.8 + 0.5
-          });
-        }
+        saveState(); renderTasks(); renderDashboard(); renderAnalytics(); 
+        playSound('click');
       }
+    }
+    
+    if (e.target.closest('.del-btn')) {
+      state.tasks = state.tasks.filter(t => t.id !== id);
+      saveState(); renderTasks(); renderDashboard(); renderAnalytics();
+    }
+  };
+}
 
-      function drawParticleNetwork() {
-        particleContext.clearRect(0, 0, particleWidth, particleHeight);
-        particles.forEach(function (particle, particleIndex) {
-          particle.x += particle.vx;
-          particle.y += particle.vy;
-          if (particle.x < 0 || particle.x > particleWidth) particle.vx *= -1;
-          if (particle.y < 0 || particle.y > particleHeight) particle.vy *= -1;
+function renderTasks() {
+  const list = document.getElementById('task-list');
+  if (!state.tasks.length) {
+    list.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:20px;">مأموریتی وجود ندارد.</div>';
+    return;
+  }
+  list.innerHTML = state.tasks.map(t => `
+    <div class="list-item" data-id="${t.id}">
+      <div class="checkbox ${t.done ? 'done' : ''}"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+      <div class="item-content">
+        <div class="item-title ${t.done ? 'done' : ''}">${escapeHTML(t.title)}</div>
+        <div style="font-size:10px; color:${t.priority==='high'?'var(--danger)':t.priority==='med'?'var(--gold)':'var(--success)'}">${t.priority.toUpperCase()}</div>
+      </div>
+      <button class="del-btn">✕</button>
+    </div>
+  `).join('');
+}
 
-          var pointerDistance = Math.hypot(particle.x - pointer.x, particle.y - pointer.y);
-          if (pointerDistance < 120) {
-            particle.x += (particle.x - pointer.x) * 0.012;
-            particle.y += (particle.y - pointer.y) * 0.012;
-          }
-
-          particleContext.beginPath();
-          particleContext.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-          particleContext.fillStyle = "rgba(0,240,255,.7)";
-          particleContext.fill();
-
-          for (var nextIndex = particleIndex + 1; nextIndex < particles.length; nextIndex += 1) {
-            var next = particles[nextIndex];
-            var distance = Math.hypot(particle.x - next.x, particle.y - next.y);
-            if (distance < 105) {
-              particleContext.beginPath();
-              particleContext.moveTo(particle.x, particle.y);
-              particleContext.lineTo(next.x, next.y);
-              particleContext.strokeStyle = "rgba(255,0,127," + ((1 - distance / 105) * 0.18) + ")";
-              particleContext.stroke();
-            }
-          }
-        });
-        window.requestAnimationFrame(drawParticleNetwork);
-      }
-
-      resizeParticleCanvas();
-      drawParticleNetwork();
-      window.addEventListener("resize", resizeParticleCanvas);
-      window.addEventListener("pointermove", function (event) {
-        pointer.x = event.clientX;
-        pointer.y = event.clientY;
-      });
-
-      // Hero typewriter cycles through short underground-art phrases.
-      var typewriter = document.getElementById("typewriter");
-      var phrases = [
-        "WE PAINT THE PLACES THEY IGNORE.",
-        "COLOR OUTSIDE EVERY RULE.",
-        "STAY UNSEEN. STAY LOUD.",
-        "ART WITHOUT PERMISSION."
-      ];
-      var phraseIndex = 0;
-      var characterIndex = 0;
-      var isDeleting = false;
-
-      function typePhrase() {
-        var phrase = phrases[phraseIndex];
-        characterIndex += isDeleting ? -1 : 1;
-        typewriter.textContent = phrase.slice(0, characterIndex);
-
-        if (!isDeleting && characterIndex === phrase.length) {
-          isDeleting = true;
-          window.setTimeout(typePhrase, 1500);
-        } else if (isDeleting && characterIndex === 0) {
-          isDeleting = false;
-          phraseIndex = (phraseIndex + 1) % phrases.length;
-          window.setTimeout(typePhrase, 300);
+// ==========================================================================
+// 5. HABITS MODULE
+// ==========================================================================
+function initHabits() {
+  const input = document.getElementById('habit-input');
+  const btn = document.getElementById('habit-add');
+  
+  btn.onclick = () => {
+    const text = input.value.trim();
+    if (!text) return;
+    state.habits.push({ id: generateId(), title: text, history: {} });
+    input.value = '';
+    saveState(); renderHabits(); renderDashboard();
+    playSound('click');
+  };
+  
+  document.getElementById('habit-list').onclick = (e) => {
+    const item = e.target.closest('.list-item');
+    if (!item) return;
+    const id = item.dataset.id;
+    
+    if (e.target.closest('.del-btn')) {
+      state.habits = state.habits.filter(h => h.id !== id);
+      saveState(); renderHabits(); renderDashboard(); return;
+    }
+    
+    const dayCell = e.target.closest('.habit-day');
+    if (dayCell) {
+      const habit = state.habits.find(h => h.id === id);
+      if (habit) {
+        const date = dayCell.dataset.date;
+        if (habit.history[date]) {
+          delete habit.history[date];
         } else {
-          window.setTimeout(typePhrase, isDeleting ? 35 : 70);
+          habit.history[date] = true;
+          addXP(15); // Reward for habit
         }
+        saveState(); renderHabits(); renderDashboard(); renderAnalytics();
       }
+    }
+  };
+}
 
-      typePhrase();
+function renderHabits() {
+  const list = document.getElementById('habit-list');
+  if (!state.habits.length) {
+    list.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:20px;">عادتی ثبت نشده.</div>';
+    return;
+  }
+  
+  const last7Days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    last7Days.push(d.toISOString().split('T')[0]);
+  }
+  const today = getTodayKey();
+  
+  list.innerHTML = state.habits.map(h => {
+    const daysHTML = last7Days.map(d => {
+      const isDone = h.history[d] ? 'on' : '';
+      const isToday = d === today ? 'today' : '';
+      return `<div class="habit-day ${isDone} ${isToday}" data-date="${d}">${new Date(d).getDate()}</div>`;
+    }).join('');
+    
+    return `
+      <div class="list-item" data-id="${h.id}" style="flex-direction:column; align-items:stretch;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <div class="item-title">${escapeHTML(h.title)}</div>
+          <button class="del-btn">✕</button>
+        </div>
+        <div class="habit-grid">${daysHTML}</div>
+      </div>
+    `;
+  }).join('');
+}
 
-      // Drawing wall supports mouse, pen and touch through Pointer Events.
-      var wallCanvas = document.getElementById("wallCanvas");
-      var wallContext = wallCanvas.getContext("2d");
-      var isDrawing = false;
-      var wallColor = "#ff007f";
-      var previousPoint = null;
+// ==========================================================================
+// 6. FOCUS TIMER MODULE
+// ==========================================================================
+let timerInterval = null;
+let isTimerRunning = false;
 
-      function resizeWallCanvas() {
-        var bounds = wallCanvas.getBoundingClientRect();
-        var ratio = Math.min(window.devicePixelRatio || 1, 2);
-        wallCanvas.width = Math.round(bounds.width * ratio);
-        wallCanvas.height = Math.round(bounds.height * ratio);
-        wallContext.setTransform(ratio, 0, 0, ratio, 0, 0);
-        wallContext.fillStyle = "#f2eee3";
-        wallContext.fillRect(0, 0, bounds.width, bounds.height);
-        wallContext.lineCap = "round";
-        wallContext.lineJoin = "round";
-      }
+function initFocus() {
+  const toggle = document.getElementById('focus-toggle');
+  const reset = document.getElementById('focus-reset');
+  
+  if (state.timer.end) {
+    const remaining = Math.round((state.timer.end - Date.now()) / 1000);
+    if (remaining > 0) {
+      isTimerRunning = true;
+      startTimerInterval(remaining);
+    } else {
+      state.timer.end = null;
+    }
+  }
+  updateTimerUI();
 
-      function getWallPoint(event) {
-        var bounds = wallCanvas.getBoundingClientRect();
-        return {
-          x: event.clientX - bounds.left,
-          y: event.clientY - bounds.top
-        };
-      }
+  toggle.onclick = () => {
+    playSound('click');
+    if (isTimerRunning) {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      state.timer.end = null;
+      saveState();
+    } else {
+      isTimerRunning = true;
+      state.timer.end = Date.now() + (state.timer.duration * 1000);
+      saveState();
+      startTimerInterval(state.timer.duration);
+    }
+    updateTimerUI();
+  };
 
-      function startDrawing(event) {
-        event.preventDefault();
-        if (event.pointerId !== undefined) {
-          wallCanvas.setPointerCapture(event.pointerId);
-        }
-        isDrawing = true;
-        previousPoint = getWallPoint(event);
-      }
+  reset.onclick = () => {
+    playSound('click');
+    clearInterval(timerInterval);
+    isTimerRunning = false;
+    state.timer.end = null;
+    saveState();
+    updateTimerUI();
+  };
+}
 
-      function continueDrawing(event) {
-        if (!isDrawing) return;
-        event.preventDefault();
-        var point = getWallPoint(event);
-        wallContext.beginPath();
-        wallContext.moveTo(previousPoint.x, previousPoint.y);
-        wallContext.lineTo(point.x, point.y);
-        wallContext.strokeStyle = wallColor;
-        wallContext.lineWidth = Number(document.getElementById("brushSize").value);
-        wallContext.shadowColor = wallColor;
-        wallContext.shadowBlur = 8;
-        wallContext.stroke();
-        wallContext.shadowBlur = 0;
-        previousPoint = point;
-      }
+function startTimerInterval(seconds) {
+  clearInterval(timerInterval);
+  let remaining = seconds;
+  
+  timerInterval = setInterval(() => {
+    remaining--;
+    if (remaining <= 0) {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      state.timer.end = null;
+      state.stats.focusSessions++;
+      if (!state.history[getTodayKey()]) state.history[getTodayKey()] = { tasksDone: 0, focusMins: 0 };
+      state.history[getTodayKey()].focusMins += 25;
+      addXP(25);
+      saveState();
+      playSound('levelup');
+      showToast('زمان تمرکز به پایان رسید! +۲۵ XP 🎉');
+      remaining = state.timer.duration;
+      renderAnalytics();
+    }
+    updateTimerUI(remaining);
+  }, 1000);
+}
 
-      function stopDrawing(event) {
-        isDrawing = false;
-        previousPoint = null;
-        if (event && event.pointerId !== undefined && wallCanvas.hasPointerCapture(event.pointerId)) {
-          wallCanvas.releasePointerCapture(event.pointerId);
-        }
-      }
+function updateTimerUI(remainingSeconds) {
+  let remaining = remainingSeconds;
+  if (remaining === undefined) {
+    remaining = state.timer.end ? Math.round((state.timer.end - Date.now()) / 1000) : state.timer.duration;
+    if (remaining < 0) remaining = 0;
+  }
+  
+  const m = Math.floor(remaining / 60).toString().padStart(2, '0');
+  const s = (remaining % 60).toString().padStart(2, '0');
+  document.getElementById('focus-clock').textContent = `${m}:${s}`;
+  document.getElementById('focus-toggle').textContent = isTimerRunning ? 'توقف' : 'شروع (+۲۵ XP)';
+  
+  const ring = document.getElementById('timer-ring');
+  const circumference = 565;
+  const offset = circumference - (remaining / state.timer.duration) * circumference;
+  ring.style.strokeDashoffset = offset;
+}
 
-      resizeWallCanvas();
-      wallCanvas.addEventListener("pointerdown", startDrawing);
-      wallCanvas.addEventListener("pointermove", continueDrawing);
-      wallCanvas.addEventListener("pointerup", stopDrawing);
-      wallCanvas.addEventListener("pointercancel", stopDrawing);
-      window.addEventListener("resize", resizeWallCanvas);
+// ==========================================================================
+// 7. ANALYTICS MODULE
+// ==========================================================================
+function renderAnalytics() {
+  const container = document.getElementById('chart-container');
+  const last7Days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    last7Days.push(d.toISOString().split('T')[0]);
+  }
+  
+  const maxTasks = Math.max(...last7Days.map(d => state.history[d] ? state.history[d].tasksDone : 0), 1);
+  
+  container.innerHTML = last7Days.map(d => {
+    const count = state.history[d] ? state.history[d].tasksDone : 0;
+    const height = (count / maxTasks) * 100;
+    const dayName = new Date(d).toLocaleDateString('fa-IR', { weekday: 'narrow' });
+    return `
+      <div class="chart-bar" style="height: ${Math.max(height, 5)}%;">
+        <div class="chart-label">${dayName}</div>
+      </div>
+    `;
+  }).join('');
+  
+  const totalTasks = state.tasks.length;
+  const doneTasks = state.tasks.filter(t => t.done).length;
+  const rate = totalTasks === 0 ? 0 : Math.round((doneTasks / totalTasks) * 100);
+  document.getElementById('stat-task-rate').textContent = rate + '%';
+  document.getElementById('stat-focus-total').textContent = state.stats.focusSessions;
+}
 
-      document.querySelectorAll(".color-chip").forEach(function (chip) {
-        chip.addEventListener("click", function () {
-          document.querySelectorAll(".color-chip").forEach(function (item) {
-            item.classList.remove("active");
-          });
-          chip.classList.add("active");
-          wallColor = chip.dataset.color;
-        });
-      });
+// ==========================================================================
+// 8. UI, NAVIGATION & THEME
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => document.getElementById('boot-screen').classList.add('hidden'), 1500);
+  
+  loadState();
+  applyTheme(state.settings.theme);
+  updateClock();
+  setInterval(updateClock, 1000);
+  
+  initNavigation();
+  initTasks();
+  initHabits();
+  initFocus();
+  initSettings();
+  initTilt();
+  renderAll();
+});
 
-      document.getElementById("clearWall").addEventListener("click", function () {
-        var bounds = wallCanvas.getBoundingClientRect();
-        wallContext.fillStyle = "#f2eee3";
-        wallContext.fillRect(0, 0, bounds.width, bounds.height);
-      });
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clock-time').textContent = now.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+  document.getElementById('clock-date').textContent = now.toLocaleDateString('fa-IR', { weekday: 'long', day: 'numeric', month: 'long' });
+}
 
-      // Gallery cards open a custom full-page lightbox without an external library.
-      var lightbox = document.getElementById("lightbox");
-      var lightboxContent = document.getElementById("lightboxContent");
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.getElementById('theme-toggle').textContent = theme === 'dark' ? '🌙' : '☀️';
+  state.settings.theme = theme;
+  saveState();
+}
 
-      document.querySelectorAll(".gallery-item").forEach(function (item) {
-        function openLightbox() {
-          var oldArtwork = lightboxContent.querySelector(".art");
-          if (oldArtwork) oldArtwork.remove();
-          var artwork = item.querySelector(".art").cloneNode(true);
-          lightboxContent.appendChild(artwork);
-          lightbox.classList.add("open");
-          document.body.style.overflow = "hidden";
-        }
+document.getElementById('theme-toggle').onclick = () => {
+  playSound('click');
+  applyTheme(state.settings.theme === 'dark' ? 'light' : 'dark');
+};
 
-        item.addEventListener("click", openLightbox);
-        item.addEventListener("keydown", function (event) {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            openLightbox();
-          }
-        });
-      });
+function initNavigation() {
+  const tabs = document.querySelectorAll('.tab-btn');
+  const views = document.querySelectorAll('.view');
+  
+  tabs.forEach(tab => {
+    tab.onclick = () => {
+      playSound('click');
+      tabs.forEach(t => t.classList.remove('active'));
+      views.forEach(v => v.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('v-' + tab.dataset.view).classList.add('active');
+      renderAll();
+    };
+  });
+}
 
-      function closeLightbox() {
-        lightbox.classList.remove("open");
-        document.body.style.overflow = "";
-      }
+function renderDashboard() {
+  const done = state.tasks.filter(t => t.done).length;
+  const today = getTodayKey();
+  const habitsDone = state.habits.filter(h => h.history[today]).length;
+  
+  document.getElementById('dash-tasks-count').textContent = done + ' / ' + state.tasks.length;
+  document.getElementById('dash-habits-count').textContent = habitsDone + ' / ' + state.habits.length;
+  
+  const recentTasks = state.tasks.filter(t => !t.done).slice(0, 3);
+  document.getElementById('dash-task-list').innerHTML = recentTasks.length 
+    ? recentTasks.map(t => `<div style="font-size:12px; color:var(--text-muted); margin-bottom:4px;">🔸 ${escapeHTML(t.title)}</div>`).join('')
+    : '<div style="font-size:12px; color:var(--success);">همه تسک‌ها انجام شده!</div>';
+    
+  const recentHabits = state.habits.slice(0, 3);
+  document.getElementById('dash-habit-list').innerHTML = recentHabits.length
+    ? recentHabits.map(h => `<div style="font-size:12px; color:var(--text-muted); margin-bottom:4px;">${h.history[today] ? '✅' : '⭕'} ${escapeHTML(h.title)}</div>`).join('')
+    : '<div style="font-size:12px; color:var(--text-muted);">عادتی تعریف نشده.</div>';
+}
 
-      document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
-      lightbox.addEventListener("click", function (event) {
-        if (event.target === lightbox) closeLightbox();
-      });
-      window.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") closeLightbox();
-      });
+function initSettings() {
+  document.getElementById('export-data').onclick = () => {
+    playSound('click');
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `onyx-backup-${getTodayKey()}.json`; a.click();
+    URL.revokeObjectURL(url);
+  };
+  
+  document.getElementById('import-data').onchange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      try {
+        const data = JSON.parse(event.target.result);
+        state = Object.assign(DEFAULT_STATE, data);
+        saveState(); applyTheme(state.settings.theme); renderAll();
+        showToast('بازیابی انجام شد');
+      } catch (err) { showToast('فایل نامعتبر است'); }
+    };
+    reader.readAsText(file);
+  };
+  
+  document.getElementById('reset-data').onclick = () => {
+    if (confirm('آیا مطمئن هستید؟ همه داده‌ها پاک می‌شوند!')) {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState(); applyTheme('dark'); renderAll();
+      showToast('ریست شد');
+    }
+  };
+}
 
-      // Intersection Observer highlights the active nav link as sections enter view.
-      var navLinks = document.querySelectorAll(".nav-links a");
-      var observedSections = document.querySelectorAll("header[id], section[id]");
-      var sectionObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          navLinks.forEach(function (link) {
-            link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
-          });
-        });
-      }, {
-        rootMargin: "-35% 0px -55% 0px",
-        threshold: 0
-      });
+function initTilt() {
+  document.querySelectorAll('.tilt').forEach(el => {
+    let rect;
+    el.addEventListener('mouseenter', () => { rect = el.getBoundingClientRect(); });
+    el.addEventListener('mousemove', (e) => {
+      if (!rect) return;
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      el.style.setProperty('--x', x + 'px');
+      el.style.setProperty('--y', y + 'px');
+      const rotX = ((y - rect.height / 2) / (rect.height / 2)) * -4;
+      const rotY = ((x - rect.width / 2) / (rect.width / 2)) * 4;
+      el.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.01, 1.01, 1.01)`;
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+      rect = null;
+    });
+  });
+}
 
-      observedSections.forEach(function (section) {
-        sectionObserver.observe(section);
-      });
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
 
-      // Stats count upward once when the section becomes visible.
-      var statsAnimated = false;
-      var statsObserver = new IntersectionObserver(function (entries) {
-        if (!entries[0].isIntersecting || statsAnimated) return;
-        statsAnimated = true;
-        document.querySelectorAll(".stat strong").forEach(function (number) {
-          var target = Number(number.dataset.target);
-          var start = performance.now();
-          var duration = 1400;
+function renderAll() {
+  renderTasks();
+  renderHabits();
+  renderDashboard();
+  renderAnalytics();
+  updateProfileUI();
+}
 
-          function updateNumber(now) {
-            var progress = Math.min((now - start) / duration, 1);
-            var eased = 1 - Math.pow(1 - progress, 3);
-            number.textContent = Math.round(target * eased);
-            if (progress < 1) window.requestAnimationFrame(updateNumber);
-          }
-
-          window.requestAnimationFrame(updateNumber);
-        });
-      }, { threshold: 0.35 });
-
-      statsObserver.observe(document.getElementById("stats"));
-
-      // Contact fields receive red glow and violent shake when validation fails.
-      var contactForm = document.getElementById("contactForm");
-      contactForm.addEventListener("submit", function (event) {
-        event.preventDefault();
-        var isValid = true;
-        var fields = contactForm.querySelectorAll("input, textarea");
-
-        fields.forEach(function (field) {
-          var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-          var invalid = field.required && (
-            !field.value.trim() ||
-            (field.type === "email" && !emailPattern.test(field.value.trim()))
-          );
-          field.classList.toggle("invalid", invalid);
-          if (invalid) isValid = false;
-        });
-
-        if (!isValid) return;
-        var submitButton = contactForm.querySelector(".submit-button");
-        submitButton.textContent = "Signal sent ✓";
-        contactForm.reset();
-        window.setTimeout(function () {
-          submitButton.textContent = "Send the signal";
-        }, 3000);
-      });
-
-      contactForm.querySelectorAll("input, textarea").forEach(function (field) {
-        field.addEventListener("input", function () {
-          field.classList.remove("invalid");
-        });
-      });
-
-      // The bottom player is a fully interactive faux audio interface.
-      var tracks = [
-        "Street Frequency — 001",
-        "Concrete Dreams — 002",
-        "Midnight Tags — 003",
-        "Neon Alley — 004"
-      ];
-      var trackIndex = 0;
-      var isPlaying = false;
-      var playToggle = document.getElementById("playToggle");
-      var equalizer = document.getElementById("equalizer");
-      var trackName = document.getElementById("trackName");
-
-      function updatePlayer() {
-        playToggle.textContent = isPlaying ? "Ⅱ" : "▶";
-        playToggle.setAttribute("aria-label", isPlaying ? "Pause" : "Play");
-        equalizer.classList.toggle("paused", !isPlaying);
-        trackName.textContent = tracks[trackIndex];
-      }
-
-      playToggle.addEventListener("click", function () {
-        isPlaying = !isPlaying;
-        updatePlayer();
-      });
-
-      document.getElementById("previousTrack").addEventListener("click", function () {
-        trackIndex = (trackIndex - 1 + tracks.length) % tracks.length;
-        updatePlayer();
-      });
-
-      document.getElementById("nextTrack").addEventListener("click", function () {
-        trackIndex = (trackIndex + 1) % tracks.length;
-        updatePlayer();
-      });
-
-      // Five clicks on the main logo launch a full-screen paint-splash burst.
-      var splashCanvas = document.getElementById("easterCanvas");
-      var splashContext = splashCanvas.getContext("2d");
-      var splashParticles = [];
-      var logoClickCount = 0;
-
-      function resizeSplashCanvas() {
-        var ratio = Math.min(window.devicePixelRatio || 1, 2);
-        splashCanvas.width = window.innerWidth * ratio;
-        splashCanvas.height = window.innerHeight * ratio;
-        splashCanvas.style.width = window.innerWidth + "px";
-        splashCanvas.style.height = window.innerHeight + "px";
-        splashContext.setTransform(ratio, 0, 0, ratio, 0, 0);
-      }
-
-      function createPaintSplash() {
-        var logo = document.getElementById("mainLogo");
-        var bounds = logo.getBoundingClientRect();
-        var originX = bounds.left + bounds.width / 2;
-        var originY = bounds.top + bounds.height / 2;
-        splashParticles = [];
-
-        for (var index = 0; index < 220; index += 1) {
-          var angle = Math.random() * Math.PI * 2;
-          var speed = 3 + Math.random() * 11;
-          splashParticles.push({
-            x: originX,
-            y: originY,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            size: 3 + Math.random() * 16,
-            life: 45 + Math.random() * 45,
-            color: ["#ff007f", "#00ff66", "#00f0ff", "#fcee0a"][Math.floor(Math.random() * 4)]
-          });
-        }
-
-        animatePaintSplash();
-      }
-
-      function animatePaintSplash() {
-        splashContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
-        splashParticles = splashParticles.filter(function (particle) {
-          return particle.life > 0;
-        });
-
-        splashParticles.forEach(function (particle) {
-          particle.x += particle.vx;
-          particle.y += particle.vy;
-          particle.vy += 0.12;
-          particle.vx *= 0.985;
-          particle.life -= 1;
-          splashContext.globalAlpha = Math.max(particle.life / 70, 0);
-          splashContext.fillStyle = particle.color;
-          splashContext.beginPath();
-          splashContext.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-          splashContext.fill();
-        });
-
-        splashContext.globalAlpha = 1;
-        if (splashParticles.length) {
-          window.requestAnimationFrame(animatePaintSplash);
-        }
-      }
-
-      resizeSplashCanvas();
-      window.addEventListener("resize", resizeSplashCanvas);
-
-      document.getElementById("mainLogo").addEventListener("click", function () {
-        logoClickCount += 1;
-        if (logoClickCount >= 5) {
-          logoClickCount = 0;
-          createPaintSplash();
-        }
-      });
-    })();
-  </script>
+})();
+</script>
 </body>
 </html>
