@@ -1,1632 +1,48 @@
-
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050505">
-<meta name="description" content="ONYX CANDLE — شمع‌های دست‌ساز لوکس با رایحه‌های نادر">
-<title>ONYX CANDLE | شمع‌های دست‌ساز لوکس</title>
+<meta name="description" content="memol — شمع‌های دست‌ساز لوکس با رایحه‌های نادر و طراحی مینیمال">
+<title>memol | شمع‌های دست‌ساز لوکس</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Vazirmatn:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-/* ==========================================================
-   1. DESIGN SYSTEM & CSS VARIABLES
-   ========================================================== */
-:root {
-  --bg: #050505;
-  --bg-soft: #0a0a0a;
-  --surface: rgba(18, 18, 22, 0.65);
-  --surface-2: rgba(28, 28, 34, 0.85);
-  --surface-hover: rgba(38, 38, 48, 0.95);
-  --border: rgba(255, 255, 255, 0.08);
-  --border-soft: rgba(255, 255, 255, 0.04);
-  --border-glow: rgba(212, 168, 67, 0.35);
-  --text-main: #f5f0e8;
-  --text-soft: #b8b0a2;
-  --text-muted: #6b6558;
-  --gold: #d4a843;
-  --gold-bright: #fbbf24;
-  --gold-dark: #a07e2a;
-  --gold-glow: rgba(212, 168, 67, 0.35);
-  --gold-soft: rgba(212, 168, 67, 0.1);
-  --violet: #8b5cf6;
-  --violet-glow: rgba(139, 92, 246, 0.3);
-  --danger: #ef4444;
-  --danger-glow: rgba(239, 68, 68, 0.3);
-  --success: #10b981;
-  --success-glow: rgba(16, 185, 129, 0.3);
-  --font-fa: 'Vazirmatn', system-ui, -apple-system, sans-serif;
-  --font-display: 'Playfair Display', 'Vazirmatn', serif;
-  --spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  --smooth: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --radius-xl: 28px;
-  --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
-  --shadow-md: 0 10px 30px rgba(0,0,0,0.4);
-  --shadow-lg: 0 25px 60px rgba(0,0,0,0.6);
-  --shadow-gold: 0 10px 40px var(--gold-glow);
-}
-
-/* ==========================================================
-   2. RESET & BASE
-   ========================================================== */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  -webkit-tap-highlight-color: transparent;
-}
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
-body {
-  font-family: var(--font-fa);
-  background: var(--bg);
-  color: var(--text-main);
-  min-height: 100vh;
-  overflow-x: hidden;
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: 'ss01', 'cv11';
-}
-img, svg { display: block; max-width: 100%; }
-button, input, textarea, select {
-  font-family: inherit;
-  color: inherit;
-  border: none;
-  background: none;
-  outline: none;
-}
-a { color: inherit; text-decoration: none; }
-ul, ol { list-style: none; }
-::selection { background: var(--gold); color: #000; }
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: var(--gold-bright); }
-input::placeholder, textarea::placeholder { color: var(--text-muted); }
-
-/* ==========================================================
-   3. BACKGROUND DECORATIONS
-   ========================================================== */
-.bg-mesh {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  overflow: hidden;
-  pointer-events: none;
-}
-.bg-mesh::before, .bg-mesh::after {
-  content: '';
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(150px);
-  opacity: 0.1;
-  animation: meshBreathe 20s infinite alternate ease-in-out;
-}
-.bg-mesh::before {
-  width: 55vw;
-  height: 55vw;
-  background: var(--gold);
-  top: -18%;
-  right: -12%;
-}
-.bg-mesh::after {
-  width: 45vw;
-  height: 45vw;
-  background: var(--violet);
-  bottom: -18%;
-  left: -12%;
-  animation-delay: -10s;
-}
-@keyframes meshBreathe {
-  0% { transform: scale(1) translate(0, 0); }
-  100% { transform: scale(1.3) translate(-4%, 4%); }
-}
-.noise-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-.gpu-accel {
-  will-change: transform, opacity;
-  transform: translateZ(0);
-  backface-visibility: hidden;
-}
-
-/* ==========================================================
-   4. BOOT SCREEN
-   ========================================================== */
-#boot-screen {
-  position: fixed;
-  inset: 0;
-  background: var(--bg);
-  z-index: 99999;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  transition: opacity 0.7s var(--smooth), visibility 0.7s;
-}
-#boot-screen.hidden {
-  opacity: 0;
-  visibility: hidden;
-}
-.boot-logo {
-  font-family: var(--font-display);
-  font-size: 48px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  font-style: italic;
-}
-.boot-logo span { color: var(--gold); }
-.boot-tagline {
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-top: 6px;
-  letter-spacing: 6px;
-}
-.boot-bar-bg {
-  width: 180px;
-  height: 2px;
-  background: rgba(255,255,255,0.1);
-  margin-top: 40px;
-  overflow: hidden;
-  border-radius: 2px;
-}
-.boot-bar {
-  height: 100%;
-  width: 0%;
-  background: var(--gold);
-  box-shadow: 0 0 20px var(--gold-glow);
-  animation: bootLoad 1.4s var(--smooth) forwards;
-}
-@keyframes bootLoad { to { width: 100%; } }
-
-/* ==========================================================
-   5. NAVBAR
-   ========================================================== */
-.navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  background: rgba(5, 5, 5, 0.75);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border-bottom: 1px solid var(--border);
-  transition: all 0.35s var(--smooth);
-}
-.navbar.scrolled {
-  background: rgba(5, 5, 5, 0.92);
-  box-shadow: var(--shadow-md);
-}
-.nav-container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 14px 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-}
-.nav-brand {
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  cursor: pointer;
-}
-.brand-mark { color: var(--text-main); }
-.brand-light { color: var(--gold); }
-.nav-links-desktop {
-  display: flex;
-  gap: 30px;
-  align-items: center;
-}
-.nav-link {
-  color: var(--text-soft);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: color 0.3s;
-  position: relative;
-  padding: 6px 0;
-}
-.nav-link:hover { color: var(--gold); }
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 0;
-  height: 1px;
-  background: var(--gold);
-  transition: width 0.3s var(--smooth);
-}
-.nav-link:hover::after { width: 100%; }
-.nav-actions {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-.icon-btn {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text-main);
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  font-size: 17px;
-  position: relative;
-  transition: all 0.25s var(--spring);
-}
-.icon-btn:active { transform: scale(0.92); }
-.icon-btn:hover {
-  border-color: var(--gold);
-  background: var(--gold-soft);
-  color: var(--gold);
-}
-.icon-btn.active {
-  border-color: var(--gold);
-  background: var(--gold-soft);
-  color: var(--gold);
-}
-.cart-count {
-  position: absolute;
-  top: -4px;
-  left: -4px;
-  background: var(--gold);
-  color: #000;
-  font-size: 10px;
-  font-weight: 900;
-  min-width: 18px;
-  height: 18px;
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-  padding: 0 4px;
-  transform: scale(0);
-  transition: transform 0.3s var(--spring);
-}
-.cart-count.visible { transform: scale(1); }
-.hamburger {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  cursor: pointer;
-  transition: all 0.3s var(--spring);
-}
-.hamburger:active { transform: scale(0.92); }
-.hamburger:hover { border-color: var(--gold); }
-.hamburger span {
-  display: block;
-  width: 18px;
-  height: 2px;
-  background: var(--text-main);
-  border-radius: 2px;
-  transition: all 0.3s var(--smooth);
-}
-.hamburger.open span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-  background: var(--gold);
-}
-.hamburger.open span:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0);
-}
-.hamburger.open span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
-  background: var(--gold);
-}
-@media (max-width: 900px) {
-  .nav-links-desktop { display: none; }
-  .nav-container { padding: 12px 16px; }
-  .nav-brand { font-size: 18px; }
-}
-.admin-indicator {
-  display: none;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--gold);
-  padding: 6px 14px;
-  border-radius: 100px;
-  background: var(--gold-soft);
-  border: 1px solid var(--gold-glow);
-  letter-spacing: 1px;
-}
-.admin-indicator.visible { display: inline-flex; }
-.admin-indicator .pulse-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 10px var(--gold);
-  animation: pulseDot 2s infinite;
-}
-@keyframes pulseDot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(1.3); }
-}
-@media (max-width: 900px) {
-  .admin-indicator { display: none !important; }
-}
-
-/* ==========================================================
-   6. MOBILE MENU DRAWER
-   ========================================================== */
-.menu-drawer {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: min(360px, 85vw);
-  background: var(--bg-soft);
-  border-left: 1px solid var(--border);
-  z-index: 9999;
-  transform: translateX(100%);
-  transition: transform 0.4s var(--ease-out);
-  display: flex;
-  flex-direction: column;
-  box-shadow: -20px 0 60px rgba(0,0,0,0.6);
-}
-.menu-drawer.open { transform: translateX(0); }
-.drawer-header {
-  padding: 24px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.drawer-title {
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 900;
-  font-style: italic;
-}
-.drawer-title span { color: var(--gold); }
-.drawer-close {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  color: var(--text-soft);
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  transition: all 0.25s;
-}
-.drawer-close:hover { border-color: var(--gold); color: var(--gold); }
-.drawer-body {
-  flex: 1;
-  overflow-y: auto;
-  padding: 20px;
-}
-.drawer-section { margin-bottom: 28px; }
-.drawer-section-title {
-  font-size: 11px;
-  color: var(--gold);
-  letter-spacing: 3px;
-  font-weight: 800;
-  margin-bottom: 14px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.drawer-section-title::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--border);
-}
-.drawer-link {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  color: var(--text-soft);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.25s;
-  border: 1px solid transparent;
-}
-.drawer-link:hover {
-  background: var(--gold-soft);
-  color: var(--gold);
-  border-color: var(--gold-glow);
-  transform: translateX(-4px);
-}
-.drawer-link-icon {
-  font-size: 18px;
-  width: 24px;
-  text-align: center;
-}
-.drawer-link-badge {
-  margin-right: auto;
-  font-size: 10px;
-  background: var(--gold);
-  color: #000;
-  padding: 2px 8px;
-  border-radius: 100px;
-  font-weight: 800;
-}
-.drawer-divider {
-  height: 1px;
-  background: var(--border);
-  margin: 16px 0;
-}
-.drawer-footer {
-  padding: 20px;
-  border-top: 1px solid var(--border);
-  background: rgba(0, 0, 0, 0.3);
-}
-.drawer-admin-btn {
-  width: 100%;
-  padding: 16px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--gold-glow);
-  background: linear-gradient(135deg, var(--gold-soft), transparent);
-  color: var(--gold);
-  font-family: var(--font-fa);
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  transition: all 0.3s var(--spring);
-}
-.drawer-admin-btn:hover {
-  background: var(--gold);
-  color: #000;
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-gold);
-}
-.drawer-admin-btn.logout {
-  border-color: rgba(239, 68, 68, 0.3);
-  background: rgba(239, 68, 68, 0.08);
-  color: var(--danger);
-}
-.drawer-admin-btn.logout:hover {
-  background: var(--danger);
-  color: #fff;
-}
-.drawer-admin-info {
-  font-size: 11px;
-  color: var(--text-muted);
-  text-align: center;
-  margin-top: 10px;
-}
-
-/* ==========================================================
-   7. MENU OVERLAY
-   ========================================================== */
-.menu-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(4px);
-  z-index: 9998;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s, visibility 0.3s;
-}
-.menu-overlay.open { opacity: 1; visibility: visible; }
-
-/* ==========================================================
-   8. HERO SECTION
-   ========================================================== */
-.hero {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 120px 24px 80px;
-  max-width: 1280px;
-  margin: 0 auto;
-  position: relative;
-  gap: 60px;
-  flex-wrap: wrap;
-}
-.hero-content { flex: 1; min-width: 280px; max-width: 600px; }
-.hero-badge {
-  display: inline-block;
-  font-size: 11px;
-  color: var(--gold);
-  letter-spacing: 3px;
-  border: 1px solid var(--gold-glow);
-  padding: 6px 16px;
-  border-radius: 100px;
-  margin-bottom: 24px;
-  background: var(--gold-soft);
-  font-weight: 700;
-}
-.hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(40px, 7vw, 76px);
-  font-weight: 900;
-  font-style: italic;
-  line-height: 1.08;
-  letter-spacing: -1px;
-  margin-bottom: 24px;
-}
-.accent-text {
-  color: var(--gold);
-  text-shadow: 0 0 50px var(--gold-glow);
-}
-.hero-subtitle {
-  color: var(--text-soft);
-  font-size: 15px;
-  line-height: 1.95;
-  margin-bottom: 36px;
-  max-width: 500px;
-}
-.hero-cta {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-.hero-visual {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  min-width: 260px;
-  aspect-ratio: 1;
-  max-width: 400px;
-}
-.candle-glow {
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
-  position: absolute;
-  animation: glowPulse 3.5s ease-in-out infinite alternate;
-}
-@keyframes glowPulse {
-  0% { transform: scale(1); opacity: 0.6; }
-  100% { transform: scale(1.25); opacity: 1; }
-}
-.hero-emoji {
-  font-size: clamp(100px, 18vw, 160px);
-  position: relative;
-  z-index: 1;
-  filter: drop-shadow(0 0 40px var(--gold-glow));
-  animation: floatY 4s ease-in-out infinite;
-}
-@keyframes floatY {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-.scroll-indicator {
-  position: absolute;
-  bottom: 32px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 26px;
-  height: 42px;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  display: flex;
-  justify-content: center;
-  padding-top: 8px;
-}
-.scroll-dot {
-  width: 4px;
-  height: 8px;
-  background: var(--gold);
-  border-radius: 2px;
-  animation: scrollDown 1.6s infinite;
-}
-@keyframes scrollDown {
-  0% { transform: translateY(0); opacity: 1; }
-  100% { transform: translateY(14px); opacity: 0; }
-}
-
-/* ==========================================================
-   9. BUTTONS
-   ========================================================== */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 15px 30px;
-  border-radius: 13px;
-  border: none;
-  font-family: var(--font-fa);
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: all 0.25s var(--spring);
-  text-decoration: none;
-  position: relative;
-  overflow: hidden;
-  white-space: nowrap;
-}
-.btn:active { transform: scale(0.96); }
-.btn-gold {
-  background: var(--gold);
-  color: #000;
-  box-shadow: 0 8px 30px var(--gold-glow);
-}
-.btn-gold:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 40px var(--gold-glow);
-  background: var(--gold-bright);
-}
-.btn-ghost {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text-main);
-}
-.btn-ghost:hover {
-  border-color: var(--gold);
-  color: var(--gold);
-  background: var(--gold-soft);
-}
-.btn-danger {
-  background: transparent;
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  color: var(--danger);
-}
-.btn-danger:hover {
-  background: var(--danger);
-  color: #fff;
-}
-.btn-sm { padding: 10px 20px; font-size: 13px; }
-.btn-block { width: 100%; }
-.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-
-/* ==========================================================
-   10. SECTION HEADERS
-   ========================================================== */
-.section-header {
-  text-align: center;
-  margin-bottom: 48px;
-}
-.section-label {
-  font-size: 11px;
-  color: var(--gold);
-  letter-spacing: 5px;
-  font-weight: 800;
-  display: block;
-  margin-bottom: 12px;
-}
-.section-title {
-  font-family: var(--font-display);
-  font-size: clamp(30px, 5vw, 48px);
-  font-weight: 900;
-  font-style: italic;
-  margin-bottom: 10px;
-  line-height: 1.15;
-}
-.section-subtitle {
-  color: var(--text-soft);
-  font-size: 15px;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-/* ==========================================================
-   11. PRODUCTS SECTION
-   ========================================================== */
-.products-section {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 80px 24px;
-}
-.products-toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 32px;
-}
-.filter-bar {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.filter-chip {
-  padding: 8px 18px;
-  border-radius: 100px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text-soft);
-  font-family: var(--font-fa);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.3s var(--spring);
-}
-.filter-chip.active, .filter-chip:hover {
-  border-color: var(--gold);
-  color: var(--gold);
-  background: var(--gold-soft);
-}
-.search-bar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 16px;
-  border-radius: 100px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  min-width: 240px;
-  transition: all 0.3s;
-}
-.search-bar:focus-within {
-  border-color: var(--gold);
-  box-shadow: 0 0 20px var(--gold-glow);
-}
-.search-bar input {
-  flex: 1;
-  background: transparent;
-  color: var(--text-main);
-  font-size: 13px;
-  font-family: var(--font-fa);
-}
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 22px;
-}
-.product-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  transition: all 0.4s var(--smooth);
-  cursor: pointer;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  animation: fadeUp 0.5s var(--smooth) backwards;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-}
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.product-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--border-glow);
-  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
-}
-.product-image-wrapper {
-  position: relative;
-  aspect-ratio: 1;
-  overflow: hidden;
-  background: linear-gradient(145deg, rgba(212,168,67,0.08), rgba(139,92,246,0.04));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.product-image-wrapper img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s var(--smooth);
-}
-.product-card:hover .product-image-wrapper img {
-  transform: scale(1.06);
-}
-.product-image-placeholder {
-  font-size: 68px;
-  opacity: 0.5;
-  filter: drop-shadow(0 0 20px var(--gold-glow));
-}
-.product-badge {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 4px 12px;
-  border-radius: 100px;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  background: var(--gold);
-  color: #000;
-  z-index: 2;
-}
-.product-info {
-  padding: 20px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-.product-category {
-  font-size: 10px;
-  color: var(--gold);
-  letter-spacing: 2px;
-  font-weight: 800;
-  margin-bottom: 6px;
-  text-transform: uppercase;
-}
-.product-name {
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 700;
-  margin-bottom: 8px;
-  line-height: 1.3;
-}
-.product-desc {
-  font-size: 12px;
-  color: var(--text-muted);
-  line-height: 1.7;
-  margin-bottom: 14px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  flex: 1;
-}
-.product-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-.product-price {
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 900;
-  color: var(--gold);
-  white-space: nowrap;
-}
-.add-to-cart-btn {
-  background: var(--gold-soft);
-  border: 1px solid var(--gold-glow);
-  color: var(--gold);
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  cursor: pointer;
-  font-size: 15px;
-  display: grid;
-  place-items: center;
-  transition: all 0.2s var(--spring);
-  flex-shrink: 0;
-}
-.add-to-cart-btn:hover {
-  background: var(--gold);
-  color: #000;
-  transform: scale(1.08);
-}
-.add-to-cart-btn:active { transform: scale(0.92); }
-
-/* Admin overlays on product cards */
-.product-admin-actions {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  display: none;
-  gap: 6px;
-  z-index: 5;
-}
-body.admin-mode .product-admin-actions { display: flex; }
-.admin-action-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  border: 1px solid rgba(0,0,0,0.3);
-  background: rgba(0,0,0,0.85);
-  color: var(--text-main);
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  font-size: 14px;
-  transition: all 0.2s var(--spring);
-  backdrop-filter: blur(10px);
-}
-.admin-action-btn:hover { transform: scale(1.1); }
-.admin-action-btn.edit:hover { background: var(--gold); color: #000; }
-.admin-action-btn.delete:hover { background: var(--danger); color: #fff; }
-
-.empty-state {
-  text-align: center;
-  padding: 60px 20px;
-  color: var(--text-muted);
-  grid-column: 1 / -1;
-  font-size: 14px;
-}
-.empty-state-icon {
-  font-size: 56px;
-  margin-bottom: 16px;
-  opacity: 0.5;
-  filter: drop-shadow(0 0 20px var(--gold-glow));
-}
-
-/* ==========================================================
-   12. ABOUT SECTION
-   ========================================================== */
-.about-section {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 80px 24px;
-}
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 60px;
-  align-items: center;
-}
-.about-text p {
-  color: var(--text-soft);
-  font-size: 15px;
-  line-height: 1.95;
-  margin-bottom: 16px;
-}
-.about-stats {
-  display: flex;
-  gap: 40px;
-  margin-top: 32px;
-  flex-wrap: wrap;
-}
-.stat { display: flex; flex-direction: column; }
-.stat-num {
-  font-family: var(--font-display);
-  font-size: 32px;
-  font-weight: 900;
-  color: var(--gold);
-  line-height: 1.2;
-}
-.stat-label { font-size: 12px; color: var(--text-muted); }
-.about-visual {
-  aspect-ratio: 1;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  background: linear-gradient(145deg, rgba(212,168,67,0.1), rgba(139,92,246,0.05));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 100px;
-  filter: drop-shadow(0 0 40px var(--gold-glow));
-}
-@media (max-width: 768px) {
-  .about-grid { grid-template-columns: 1fr; gap: 32px; }
-}
-
-/* ==========================================================
-   13. PROCESS STEPS
-   ========================================================== */
-.process-section {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 80px 24px;
-}
-.process-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 20px;
-}
-.process-card {
-  padding: 30px 24px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  backdrop-filter: blur(20px);
-  transition: all 0.4s var(--smooth);
-  position: relative;
-  overflow: hidden;
-}
-.process-card:hover {
-  border-color: var(--border-glow);
-  transform: translateY(-4px);
-}
-.process-num {
-  font-family: var(--font-display);
-  font-size: 48px;
-  font-weight: 900;
-  font-style: italic;
-  color: var(--gold-soft);
-  line-height: 1;
-  margin-bottom: 16px;
-  -webkit-text-stroke: 1px var(--gold);
-}
-.process-title {
-  font-size: 16px;
-  font-weight: 800;
-  margin-bottom: 8px;
-}
-.process-desc {
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.7;
-}
-
-/* ==========================================================
-   14. TESTIMONIALS
-   ========================================================== */
-.testimonials-section {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 80px 24px;
-}
-.testimonials-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
-}
-.testimonial-card {
-  padding: 26px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  backdrop-filter: blur(20px);
-  transition: all 0.4s;
-}
-.testimonial-card:hover { border-color: var(--border-glow); }
-.testimonial-stars {
-  color: var(--gold);
-  font-size: 14px;
-  margin-bottom: 12px;
-  letter-spacing: 2px;
-}
-.testimonial-text {
-  font-size: 14px;
-  color: var(--text-soft);
-  line-height: 1.8;
-  margin-bottom: 16px;
-  font-style: italic;
-}
-.testimonial-author {
-  font-size: 12px;
-  color: var(--gold);
-  font-weight: 800;
-}
-
-/* ==========================================================
-   15. FOOTER
-   ========================================================== */
-.site-footer {
-  border-top: 1px solid var(--border);
-  padding: 40px 24px;
-  margin-top: 40px;
-}
-.footer-content {
-  max-width: 1280px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-.footer-brand {
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 900;
-  font-style: italic;
-  color: var(--gold);
-}
-.footer-copy {
-  font-size: 12px;
-  color: var(--text-muted);
-}
-.footer-links {
-  display: flex;
-  gap: 20px;
-}
-.footer-link {
-  font-size: 13px;
-  color: var(--text-soft);
-  cursor: pointer;
-  transition: color 0.2s;
-}
-.footer-link:hover { color: var(--gold); }
-
-/* ==========================================================
-   16. MODALS
-   ========================================================== */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  background: rgba(0, 0, 0, 0.88);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.modal-overlay.active {
-  display: flex;
-  opacity: 1;
-}
-.modal-content {
-  background: var(--bg-soft);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  padding: 32px;
-  width: 100%;
-  max-width: 480px;
-  max-height: 90vh;
-  overflow-y: auto;
-  position: relative;
-  animation: modalIn 0.4s var(--spring);
-  box-shadow: var(--shadow-lg);
-}
-@keyframes modalIn {
-  from { opacity: 0; transform: scale(0.92) translateY(20px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
-}
-.modal-content.wide { max-width: 640px; }
-.modal-close {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text-soft);
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  cursor: pointer;
-  font-size: 14px;
-  display: grid;
-  place-items: center;
-  transition: all 0.25s;
-  z-index: 2;
-}
-.modal-close:hover { border-color: var(--gold); color: var(--gold); }
-.modal-header {
-  text-align: center;
-  margin-bottom: 28px;
-}
-.modal-icon {
-  font-size: 44px;
-  display: block;
-  margin-bottom: 12px;
-  filter: drop-shadow(0 0 20px var(--gold-glow));
-}
-.modal-title {
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 900;
-  margin-bottom: 6px;
-}
-.modal-subtitle {
-  color: var(--text-muted);
-  font-size: 13px;
-}
-
-/* ==========================================================
-   17. FORM ELEMENTS
-   ========================================================== */
-.form-group { margin-bottom: 14px; }
-.form-label {
-  display: block;
-  font-size: 12px;
-  color: var(--text-soft);
-  font-weight: 700;
-  margin-bottom: 6px;
-  letter-spacing: 0.5px;
-}
-.input-field {
-  width: 100%;
-  padding: 13px 16px;
-  border-radius: var(--radius-sm);
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid var(--border);
-  color: var(--text-main);
-  font-family: var(--font-fa);
-  font-size: 14px;
-  transition: all 0.3s;
-}
-.input-field:focus {
-  border-color: var(--gold);
-  box-shadow: 0 0 20px var(--gold-glow);
-  background: rgba(0, 0, 0, 0.6);
-}
-textarea.input-field { resize: vertical; min-height: 80px; }
-select.input-field { cursor: pointer; }
-select.input-field option { background: var(--bg-soft); color: var(--text-main); }
-
-/* ==========================================================
-   18. IMAGE UPLOAD
-   ========================================================== */
-.upload-area {
-  border: 2px dashed var(--border);
-  border-radius: var(--radius-md);
-  padding: 24px;
-  text-align: center;
-  cursor: pointer;
-  transition: all 0.3s;
-  position: relative;
-  overflow: hidden;
-  min-height: 100px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.upload-area:hover, .upload-area.dragover {
-  border-color: var(--gold);
-  background: var(--gold-soft);
-}
-.upload-label {
-  color: var(--text-muted);
-  font-size: 13px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-.upload-label-icon { font-size: 28px; opacity: 0.7; }
-.upload-preview {
-  max-width: 100%;
-  max-height: 200px;
-  border-radius: var(--radius-sm);
-  object-fit: contain;
-}
-
-/* ==========================================================
-   19. PRODUCT DETAIL MODAL
-   ========================================================== */
-.product-detail-body {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-.product-detail-image {
-  width: 100%;
-  aspect-ratio: 1;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: linear-gradient(145deg, rgba(212,168,67,0.08), rgba(139,92,246,0.04));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.product-detail-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.product-detail-image .placeholder {
-  font-size: 80px;
-  opacity: 0.5;
-}
-.product-detail-info h3 {
-  font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 900;
-  margin-bottom: 8px;
-}
-.product-detail-category {
-  font-size: 11px;
-  color: var(--gold);
-  letter-spacing: 3px;
-  font-weight: 800;
-  margin-bottom: 12px;
-  text-transform: uppercase;
-}
-.product-detail-desc {
-  color: var(--text-soft);
-  font-size: 14px;
-  line-height: 1.85;
-  margin-bottom: 20px;
-}
-.product-detail-price {
-  font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 900;
-  color: var(--gold);
-  margin-bottom: 20px;
-}
-
-/* ==========================================================
-   20. CART
-   ========================================================== */
-.cart-items-container {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 20px;
-  max-height: 50vh;
-  overflow-y: auto;
-  padding-left: 4px;
-}
-.cart-item {
-  display: flex;
-  gap: 12px;
-  padding: 12px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  align-items: center;
-}
-.cart-item-img {
-  width: 60px;
-  height: 60px;
-  border-radius: var(--radius-sm);
-  background: linear-gradient(145deg, rgba(212,168,67,0.1), transparent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 26px;
-  flex-shrink: 0;
-  overflow: hidden;
-}
-.cart-item-img img { width: 100%; height: 100%; object-fit: cover; }
-.cart-item-info { flex: 1; min-width: 0; }
-.cart-item-name {
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 4px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.cart-item-price {
-  font-size: 12px;
-  color: var(--gold);
-  font-weight: 800;
-}
-.cart-item-controls {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.qty-btn {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text-main);
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  font-size: 14px;
-  transition: all 0.2s;
-}
-.qty-btn:hover { border-color: var(--gold); color: var(--gold); }
-.qty-btn:active { transform: scale(0.9); }
-.qty-display {
-  min-width: 24px;
-  text-align: center;
-  font-size: 13px;
-  font-weight: 800;
-}
-.cart-total {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px 0;
-  border-top: 1px solid var(--border);
-  margin-bottom: 16px;
-  font-size: 15px;
-}
-.cart-total-label { color: var(--text-soft); font-weight: 700; }
-.cart-total-value {
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 900;
-  color: var(--gold);
-}
-.cart-empty {
-  text-align: center;
-  padding: 40px 20px;
-  color: var(--text-muted);
-  font-size: 14px;
-}
-.cart-empty-icon { font-size: 48px; margin-bottom: 12px; opacity: 0.5; }
-
-/* ==========================================================
-   21. ADMIN PANEL MODALS
-   ========================================================== */
-.admin-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-bottom: 20px;
-}
-.admin-stat-card {
-  padding: 14px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  text-align: center;
-}
-.admin-stat-num {
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 900;
-  color: var(--gold);
-  line-height: 1.2;
-}
-.admin-stat-label {
-  font-size: 10px;
-  color: var(--text-muted);
-  margin-top: 2px;
-}
-
-/* ==========================================================
-   22. CONFIRM DIALOG
-   ========================================================== */
-.confirm-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 20px;
-}
-.confirm-actions .btn { flex: 1; }
-
-/* ==========================================================
-   23. TOAST NOTIFICATIONS
-   ========================================================== */
-.toast {
-  position: fixed;
-  bottom: 30px;
-  left: 50%;
-  transform: translate(-50%, 100px);
-  background: var(--gold);
-  color: #000;
-  padding: 14px 26px;
-  border-radius: 14px;
-  font-weight: 800;
-  font-size: 14px;
-  box-shadow: 0 10px 40px rgba(212, 168, 67, 0.5);
-  z-index: 99999;
-  transition: transform 0.4s var(--spring), opacity 0.4s;
-  opacity: 0;
-  pointer-events: none;
-  max-width: 90vw;
-  text-align: center;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.toast.show {
-  transform: translate(-50%, 0);
-  opacity: 1;
-}
-.toast.error {
-  background: var(--danger);
-  color: #fff;
-  box-shadow: 0 10px 40px rgba(239, 68, 68, 0.5);
-}
-.toast.success {
-  background: var(--success);
-  color: #fff;
-  box-shadow: 0 10px 40px rgba(16, 185, 129, 0.5);
-}
-.toast-icon { font-size: 18px; }
-
-/* ==========================================================
-   24. RESPONSIVE
-   ========================================================== */
-@media (max-width: 900px) {
-  .hero { padding: 100px 20px 60px; gap: 30px; }
-  .hero-title { font-size: clamp(34px, 9vw, 52px); }
-  .products-section, .about-section, .process-section, .testimonials-section {
-    padding: 60px 20px;
-  }
-  .section-title { font-size: clamp(26px, 6vw, 36px); }
-  .product-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
-  .product-info { padding: 16px; }
-  .product-name { font-size: 15px; }
-  .product-desc { font-size: 11px; }
-  .product-price { font-size: 15px; }
-  .filter-chip { padding: 6px 14px; font-size: 11px; }
-  .search-bar { min-width: 100%; order: 3; }
-  .products-toolbar { gap: 12px; }
-}
-@media (max-width: 600px) {
-  .modal-content { padding: 24px 20px; }
-  .footer-content { flex-direction: column; text-align: center; }
-  .admin-stats { grid-template-columns: repeat(3, 1fr); }
-  .hero-emoji { font-size: 100px; }
-}
-
-/* ==========================================================
-   25. UTILITY CLASSES
-   ========================================================== */
-.hidden { display: none !important; }
-.text-center { text-align: center; }
-.mb-0 { margin-bottom: 0 !important; }
-.mb-1 { margin-bottom: 8px; }
-.mb-2 { margin-bottom: 16px; }
-.mb-3 { margin-bottom: 24px; }
-.mt-1 { margin-top: 8px; }
-.mt-2 { margin-top: 16px; }
-.mt-3 { margin-top: 24px; }
-
-/* ==========================================================
-   26. ANIMATIONS
-   ========================================================== */
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-6px); }
-  75% { transform: translateX(6px); }
-}
-.shake { animation: shake 0.35s ease-in-out; }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-.fade-in { animation: fadeIn 0.4s ease; }
-@keyframes spin {
-  from { transform: rotate(0); }
-  to { transform: rotate(360deg); }
-}
-.spinner {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  border: 2px solid rgba(0,0,0,0.2);
-  border-top-color: #000;
-  border-radius: 50%;
-  animation: spin 0.7s linear infinite;
-  vertical-align: middle;
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Vazirmatn:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-theme="dark">
 
-<!-- =========================== BACKGROUND =========================== -->
 <div class="bg-mesh gpu-accel"></div>
 <div class="noise-overlay"></div>
 
-<!-- =========================== BOOT SCREEN =========================== -->
+<!-- ========== BOOT SCREEN ========== -->
 <div id="boot-screen">
-  <div class="boot-logo">ONYX<span>.</span>CANDLE</div>
+  <div class="boot-logo">memol<span>.</span></div>
   <div class="boot-tagline">شمع‌های دست‌ساز لوکس</div>
   <div class="boot-bar-bg"><div class="boot-bar"></div></div>
 </div>
 
-<!-- =========================== NAVBAR =========================== -->
+<!-- ========== NAVBAR ========== -->
 <nav class="navbar" id="navbar">
   <div class="nav-container">
     <div class="nav-brand" onclick="scrollToSection('hero')">
-      <span class="brand-mark">ONYX</span><span class="brand-light">CANDLE</span>
+      <span class="brand-mark" data-edit-key="nav-brand">memol</span><span class="brand-dot">.</span>
     </div>
     <div class="nav-links-desktop">
-      <a class="nav-link" onclick="scrollToSection('hero')">خانه</a>
-      <a class="nav-link" onclick="scrollToSection('products')">محصولات</a>
-      <a class="nav-link" onclick="scrollToSection('about')">درباره ما</a>
-      <a class="nav-link" onclick="scrollToSection('process')">ساخت</a>
-      <a class="nav-link" onclick="scrollToSection('testimonials')">نظرات</a>
+      <a class="nav-link" onclick="scrollToSection('hero')" data-edit-key="nav-home">خانه</a>
+      <a class="nav-link" onclick="scrollToSection('products')" data-edit-key="nav-products">محصولات</a>
+      <a class="nav-link" onclick="scrollToSection('about')" data-edit-key="nav-about">درباره ما</a>
+      <a class="nav-link" onclick="scrollToSection('process')" data-edit-key="nav-process">ساخت</a>
+      <a class="nav-link" onclick="scrollToSection('testimonials')" data-edit-key="nav-testimonials">نظرات</a>
     </div>
     <div class="nav-actions">
-      <span class="admin-indicator" id="admin-indicator">
-        <span class="pulse-dot"></span>
-        ADMIN MODE
-      </span>
       <button class="icon-btn" id="cart-btn" aria-label="سبد خرید" onclick="openCart()">
         🛒<span class="cart-count" id="cart-count">0</span>
+      </button>
+      <button class="user-btn" id="user-btn" onclick="handleUserButton()" aria-label="حساب کاربری">
+        <span class="user-avatar" id="user-avatar">👤</span>
+        <span class="user-name" id="user-name">ورود</span>
       </button>
       <button class="hamburger" id="hamburger" aria-label="منو" onclick="toggleMenu()">
         <span></span><span></span><span></span>
@@ -1635,103 +51,68 @@ select.input-field option { background: var(--bg-soft); color: var(--text-main);
   </div>
 </nav>
 
-<!-- =========================== MOBILE MENU DRAWER =========================== -->
+<!-- ========== MOBILE DRAWER ========== -->
 <div class="menu-overlay" id="menu-overlay" onclick="closeMenu()"></div>
-<aside class="menu-drawer" id="menu-drawer" aria-hidden="true">
+<aside class="menu-drawer" id="menu-drawer">
   <div class="drawer-header">
-    <div class="drawer-title">ONYX <span>CANDLE</span></div>
+    <div class="drawer-title">memol<span>.</span></div>
     <button class="drawer-close" onclick="closeMenu()" aria-label="بستن">✕</button>
   </div>
   <div class="drawer-body">
     <div class="drawer-section">
-      <div class="drawer-section-title">منوی اصلی</div>
-      <div class="drawer-link" onclick="scrollToSection('hero'); closeMenu()">
-        <span class="drawer-link-icon">🏠</span> خانه
-      </div>
-      <div class="drawer-link" onclick="scrollToSection('products'); closeMenu()">
-        <span class="drawer-link-icon">🕯</span> محصولات
-      </div>
-      <div class="drawer-link" onclick="scrollToSection('about'); closeMenu()">
-        <span class="drawer-link-icon">✨</span> درباره ما
-      </div>
-      <div class="drawer-link" onclick="scrollToSection('process'); closeMenu()">
-        <span class="drawer-link-icon">🎨</span> فرآیند ساخت
-      </div>
-      <div class="drawer-link" onclick="scrollToSection('testimonials'); closeMenu()">
-        <span class="drawer-link-icon">💬</span> نظرات مشتریان
-      </div>
+      <div class="drawer-section-title">منو</div>
+      <div class="drawer-link" onclick="scrollToSection('hero'); closeMenu()"><span class="drawer-link-icon">🏠</span> خانه</div>
+      <div class="drawer-link" onclick="scrollToSection('products'); closeMenu()"><span class="drawer-link-icon">🕯</span> محصولات</div>
+      <div class="drawer-link" onclick="scrollToSection('about'); closeMenu()"><span class="drawer-link-icon">✨</span> درباره</div>
+      <div class="drawer-link" onclick="scrollToSection('process'); closeMenu()"><span class="drawer-link-icon">🎨</span> فرآیند</div>
+      <div class="drawer-link" onclick="scrollToSection('testimonials'); closeMenu()"><span class="drawer-link-icon">💬</span> نظرات</div>
     </div>
-
     <div class="drawer-section">
-      <div class="drawer-section-title">دسته‌بندی شمع‌ها</div>
-      <div class="drawer-link" onclick="filterFromMenu('all')">
-        <span class="drawer-link-icon">📋</span> همه محصولات
-        <span class="drawer-link-badge" id="menu-count-all">0</span>
-      </div>
-      <div class="drawer-link" onclick="filterFromMenu('classic')">
-        <span class="drawer-link-icon">🕯</span> کلاسیک
-        <span class="drawer-link-badge" id="menu-count-classic">0</span>
-      </div>
-      <div class="drawer-link" onclick="filterFromMenu('floral')">
-        <span class="drawer-link-icon">🌸</span> گلی
-        <span class="drawer-link-badge" id="menu-count-floral">0</span>
-      </div>
-      <div class="drawer-link" onclick="filterFromMenu('woody')">
-        <span class="drawer-link-icon">🌲</span> چوبی
-        <span class="drawer-link-badge" id="menu-count-woody">0</span>
-      </div>
-      <div class="drawer-link" onclick="filterFromMenu('limited')">
-        <span class="drawer-link-icon">💎</span> ویژه
-        <span class="drawer-link-badge" id="menu-count-limited">0</span>
-      </div>
+      <div class="drawer-section-title">دسته‌بندی</div>
+      <div class="drawer-link" onclick="filterFromMenu('all')"><span class="drawer-link-icon">📋</span> همه <span class="drawer-link-badge" id="menu-all">0</span></div>
+      <div class="drawer-link" onclick="filterFromMenu('classic')"><span class="drawer-link-icon">🕯</span> کلاسیک <span class="drawer-link-badge" id="menu-classic">0</span></div>
+      <div class="drawer-link" onclick="filterFromMenu('floral')"><span class="drawer-link-icon">🌸</span> گلی <span class="drawer-link-badge" id="menu-floral">0</span></div>
+      <div class="drawer-link" onclick="filterFromMenu('woody')"><span class="drawer-link-icon">🌲</span> چوبی <span class="drawer-link-badge" id="menu-woody">0</span></div>
+      <div class="drawer-link" onclick="filterFromMenu('limited')"><span class="drawer-link-icon">💎</span> ویژه <span class="drawer-link-badge" id="menu-limited">0</span></div>
     </div>
-
     <div class="drawer-section">
       <div class="drawer-section-title">حساب کاربری</div>
-      <div class="drawer-link" onclick="openCart(); closeMenu()">
-        <span class="drawer-link-icon">🛒</span> سبد خرید
-        <span class="drawer-link-badge" id="menu-cart-count">0</span>
-      </div>
+      <div class="drawer-link" onclick="openCart(); closeMenu()"><span class="drawer-link-icon">🛒</span> سبد خرید <span class="drawer-link-badge" id="menu-cart">0</span></div>
+      <div class="drawer-link" id="drawer-auth-link" onclick="handleDrawerAuth()"><span class="drawer-link-icon">🔐</span> <span id="drawer-auth-text">ورود / ثبت‌نام</span></div>
     </div>
   </div>
   <div class="drawer-footer">
-    <button class="drawer-admin-btn" id="drawer-admin-btn" onclick="handleAdminAction()">
-      <span>🔐</span>
-      <span id="drawer-admin-text">استعلام اکانت / ورود مدیر</span>
-    </button>
-    <p class="drawer-admin-info" id="drawer-admin-info">فقط مدیر مجاز به ویرایش است</p>
+    <div class="drawer-auth-status" id="drawer-auth-status">شما وارد نشده‌اید</div>
   </div>
 </aside>
 
-<!-- =========================== HERO =========================== -->
+<!-- ========== HERO ========== -->
 <header class="hero" id="hero">
   <div class="hero-content">
-    <div class="hero-badge">✦ کالکشن جدید ۲۰۲۶</div>
+    <div class="hero-badge" data-edit-key="hero-badge">✦ کالکشن جدید ۲۰۲۶</div>
     <h1 class="hero-title">
-      روشنایی را<br>
-      <span class="accent-text">دوباره کشف کن</span>
+      <span data-edit-key="hero-title-1">روشنایی را</span><br>
+      <span class="accent-text" data-edit-key="hero-title-2">دوباره کشف کن</span>
     </h1>
-    <p class="hero-subtitle">شمع‌های دست‌ساز با موم طبیعی، رایحه‌های نادر و طراحی مینیمال. برای لحظه‌هایی که می‌خواهی بایستی، نفس بکشی و در نور غرق شوی.</p>
+    <p class="hero-subtitle" data-edit-key="hero-subtitle">شمع‌های دست‌ساز با موم طبیعی، رایحه‌های نادر و طراحی مینیمال. برای لحظه‌هایی که می‌خواهی بایستی، نفس بکشی و در نور غرق شوی.</p>
     <div class="hero-cta">
-      <button class="btn btn-gold" onclick="scrollToSection('products')">مشاهده کالکشن</button>
-      <button class="btn btn-ghost" onclick="scrollToSection('about')">داستان ما</button>
+      <button class="btn btn-gold" onclick="scrollToSection('products')" data-edit-key="hero-cta-1">مشاهده کالکشن</button>
+      <button class="btn btn-ghost" onclick="scrollToSection('about')" data-edit-key="hero-cta-2">داستان ما</button>
     </div>
   </div>
   <div class="hero-visual">
     <div class="candle-glow"></div>
     <div class="hero-emoji">🕯</div>
   </div>
-  <div class="scroll-indicator"><div class="scroll-dot"></div></div>
 </header>
 
-<!-- =========================== PRODUCTS =========================== -->
+<!-- ========== PRODUCTS ========== -->
 <section class="products-section" id="products">
   <div class="section-header">
-    <span class="section-label">✦ ویترین</span>
-    <h2 class="section-title">کالکشن شمع‌ها</h2>
-    <p class="section-subtitle">هر شمع، یک داستان ناتمام از نور و سکوت.</p>
+    <span class="section-label" data-edit-key="products-label">✦ ویترین</span>
+    <h2 class="section-title" data-edit-key="products-title">کالکشن شمع‌ها</h2>
+    <p class="section-subtitle" data-edit-key="products-subtitle">هر شمع، یک داستان ناتمام از نور و سکوت.</p>
   </div>
-
   <div class="products-toolbar">
     <div class="filter-bar" id="filter-bar">
       <button class="filter-chip active" data-filter="all">همه</button>
@@ -1742,94 +123,92 @@ select.input-field option { background: var(--bg-soft); color: var(--text-main);
     </div>
     <div class="search-bar">
       <span>🔍</span>
-      <input type="text" id="search-input" placeholder="جستجو در شمع‌ها..." oninput="handleSearch(this.value)">
+      <input type="text" id="search-input" placeholder="جستجو..." oninput="handleSearch(this.value)">
     </div>
   </div>
-
   <div class="product-grid" id="product-grid"></div>
 </section>
 
-<!-- =========================== ABOUT =========================== -->
+<!-- ========== ABOUT ========== -->
 <section class="about-section" id="about">
   <div class="about-grid">
     <div class="about-text">
-      <span class="section-label">✦ فلسفه ما</span>
-      <h2 class="section-title">از موم تا نور</h2>
-      <p>ما باور داریم که یک شمع فقط یک شیء نیست؛ یک تجربه است. تجربه‌ی سکوت، گرما و حضور. هر شمع ONYX با دست ریخته می‌شود، با موم سویا و پنبه‌ی خالص، بدون افزودنی‌های مضر.</p>
-      <p>رایحه‌های ما از اسانس‌های طبیعی و الهام‌گرفته از خاطرات ساخته می‌شوند: بوی باران روی چوب، عطر گل یاس در شب، یا گرمای چای دارجیلینگ.</p>
+      <span class="section-label" data-edit-key="about-label">✦ فلسفه ما</span>
+      <h2 class="section-title" data-edit-key="about-title">از موم تا نور</h2>
+      <p data-edit-key="about-p1">ما باور داریم که یک شمع فقط یک شیء نیست؛ یک تجربه است. تجربه‌ی سکوت، گرما و حضور. هر شمع memol با دست ریخته می‌شود، با موم سویا و پنبه‌ی خالص، بدون افزودنی‌های مضر.</p>
+      <p data-edit-key="about-p2">رایحه‌های ما از اسانس‌های طبیعی و الهام‌گرفته از خاطرات ساخته می‌شوند: بوی باران روی چوب، عطر گل یاس در شب، یا گرمای چای دارجیلینگ.</p>
       <div class="about-stats">
-        <div class="stat"><span class="stat-num">۱۰۰٪</span><span class="stat-label">موم طبیعی</span></div>
-        <div class="stat"><span class="stat-num">۴۰+</span><span class="stat-label">ساعت سوخت</span></div>
-        <div class="stat"><span class="stat-num">دست‌ساز</span><span class="stat-label">در ایران</span></div>
+        <div class="stat"><span class="stat-num" data-edit-key="about-stat-1-num">۱۰۰٪</span><span class="stat-label" data-edit-key="about-stat-1-label">موم طبیعی</span></div>
+        <div class="stat"><span class="stat-num" data-edit-key="about-stat-2-num">۴۰+</span><span class="stat-label" data-edit-key="about-stat-2-label">ساعت سوخت</span></div>
+        <div class="stat"><span class="stat-num" data-edit-key="about-stat-3-num">دست‌ساز</span><span class="stat-label" data-edit-key="about-stat-3-label">در ایران</span></div>
       </div>
     </div>
     <div class="about-visual">🌿</div>
   </div>
 </section>
 
-<!-- =========================== PROCESS =========================== -->
+<!-- ========== PROCESS ========== -->
 <section class="process-section" id="process">
   <div class="section-header">
-    <span class="section-label">✦ فرآیند</span>
-    <h2 class="section-title">چگونه ساخته می‌شود</h2>
-    <p class="section-subtitle">از انتخاب موم تا لحظه‌ای که شعله روشن می‌شود.</p>
+    <span class="section-label" data-edit-key="process-label">✦ فرآیند</span>
+    <h2 class="section-title" data-edit-key="process-title">چگونه ساخته می‌شود</h2>
+    <p class="section-subtitle" data-edit-key="process-subtitle">از انتخاب موم تا لحظه‌ای که شعله روشن می‌شود.</p>
   </div>
   <div class="process-grid">
     <div class="process-card">
       <div class="process-num">01</div>
-      <div class="process-title">انتخاب موم</div>
-      <div class="process-desc">موم سویای خالص، سازگار با محیط زیست و بدون سموم.</div>
+      <div class="process-title" data-edit-key="process-1-title">انتخاب موم</div>
+      <div class="process-desc" data-edit-key="process-1-desc">موم سویای خالص، سازگار با محیط زیست و بدون سموم.</div>
     </div>
     <div class="process-card">
       <div class="process-num">02</div>
-      <div class="process-title">ترکیب رایحه</div>
-      <div class="process-desc">اسانس‌های طبیعی با نسبت‌های دقیق برای ماندگاری بیشتر.</div>
+      <div class="process-title" data-edit-key="process-2-title">ترکیب رایحه</div>
+      <div class="process-desc" data-edit-key="process-2-desc">اسانس‌های طبیعی با نسبت‌های دقیق برای ماندگاری بیشتر.</div>
     </div>
     <div class="process-card">
       <div class="process-num">03</div>
-      <div class="process-title">ریختن دستی</div>
-      <div class="process-desc">هر شمع به صورت دستی در ظرف شیشه‌ای ریخته می‌شود.</div>
+      <div class="process-title" data-edit-key="process-3-title">ریختن دستی</div>
+      <div class="process-desc" data-edit-key="process-3-desc">هر شمع به صورت دستی در ظرف شیشه‌ای ریخته می‌شود.</div>
     </div>
     <div class="process-card">
       <div class="process-num">04</div>
-      <div class="process-num"></div>
-      <div class="process-title">استراحت و بسته‌بندی</div>
-      <div class="process-desc">۲۴ ساعت استراحت برای رسیدن کامل رایحه و بسته‌بندی لوکس.</div>
+      <div class="process-title" data-edit-key="process-4-title">استراحت و بسته‌بندی</div>
+      <div class="process-desc" data-edit-key="process-4-desc">۲۴ ساعت استراحت برای رسیدن کامل رایحه و بسته‌بندی لوکس.</div>
     </div>
   </div>
 </section>
 
-<!-- =========================== TESTIMONIALS =========================== -->
+<!-- ========== TESTIMONIALS ========== -->
 <section class="testimonials-section" id="testimonials">
   <div class="section-header">
-    <span class="section-label">✦ نظرات</span>
-    <h2 class="section-title">آن‌ها چه می‌گویند</h2>
-    <p class="section-subtitle">تجربه‌ی کسانی که با ONYX لحظه‌هایشان را روشن‌تر کرده‌اند.</p>
+    <span class="section-label" data-edit-key="testimonials-label">✦ نظرات</span>
+    <h2 class="section-title" data-edit-key="testimonials-title">آن‌ها چه می‌گویند</h2>
+    <p class="section-subtitle" data-edit-key="testimonials-subtitle">تجربه‌ی کسانی که با memol لحظه‌هایشان را روشن‌تر کرده‌اند.</p>
   </div>
   <div class="testimonials-grid">
     <div class="testimonial-card">
       <div class="testimonial-stars">★★★★★</div>
-      <p class="testimonial-text">«بوی شمع "شب دارجیلینگ" دقیقاً مثل یک فنجان چای گرم در شب بارانی است. کیفیت واقعاً بالاست.»</p>
-      <div class="testimonial-author">— سارا، تهران</div>
+      <p class="testimonial-text" data-edit-key="test-1-text">«بوی شمع "شب دارجیلینگ" دقیقاً مثل یک فنجان چای گرم در شب بارانی است. کیفیت واقعاً بالاست.»</p>
+      <div class="testimonial-author" data-edit-key="test-1-author">— سارا، تهران</div>
     </div>
     <div class="testimonial-card">
       <div class="testimonial-stars">★★★★★</div>
-      <p class="testimonial-text">«شمع‌ها تا آخرین لحظه بوی یکسانی دارند. برخلاف خیلی از برندها که بعد از نیم ساعت رایحه از بین می‌رود.»</p>
-      <div class="testimonial-author">— مریم، اصفهان</div>
+      <p class="testimonial-text" data-edit-key="test-2-text">«شمع‌ها تا آخرین لحظه بوی یکسانی دارند. برخلاف خیلی از برندها که بعد از نیم ساعت رایحه از بین می‌رود.»</p>
+      <div class="testimonial-author" data-edit-key="test-2-author">— مریم، اصفهان</div>
     </div>
     <div class="testimonial-card">
       <div class="testimonial-stars">★★★★★</div>
-      <p class="testimonial-text">«بسته‌بندی فوق‌العاده لوکس بود. برای هدیه دادن انتخاب اولم شده.»</p>
-      <div class="testimonial-author">— علی، شیراز</div>
+      <p class="testimonial-text" data-edit-key="test-3-text">«بسته‌بندی فوق‌العاده لوکس بود. برای هدیه دادن انتخاب اولم شده.»</p>
+      <div class="testimonial-author" data-edit-key="test-3-author">— علی، شیراز</div>
     </div>
   </div>
 </section>
 
-<!-- =========================== FOOTER =========================== -->
+<!-- ========== FOOTER ========== -->
 <footer class="site-footer">
   <div class="footer-content">
-    <div class="footer-brand">ONYX CANDLE</div>
-    <p class="footer-copy">© ۲۰۲۶ ONYX CANDLE. تمامی حقوق محفوظ است.</p>
+    <div class="footer-brand" data-edit-key="footer-brand">memol.</div>
+    <p class="footer-copy" data-edit-key="footer-copy">© ۲۰۲۶ memol. تمامی حقوق محفوظ است.</p>
     <div class="footer-links">
       <span class="footer-link" onclick="scrollToSection('products')">محصولات</span>
       <span class="footer-link" onclick="scrollToSection('about')">درباره</span>
@@ -1838,43 +217,58 @@ select.input-field option { background: var(--bg-soft); color: var(--text-main);
   </div>
 </footer>
 
-<!-- =========================== ADMIN LOGIN MODAL =========================== -->
-<div class="modal-overlay" id="login-modal">
-  <div class="modal-content">
-    <button class="modal-close" onclick="closeModal('login-modal')">✕</button>
-    <div class="modal-header">
-      <span class="modal-icon">🔐</span>
-      <h3 class="modal-title">استعلام اکانت مدیر</h3>
-      <p class="modal-subtitle">برای مدیریت سایت، اطلاعات ورود را وارد کنید</p>
+<!-- ========== AUTH MODAL ========== -->
+<div class="modal-overlay" id="auth-modal">
+  <div class="modal-content auth-modal-content">
+    <button class="modal-close" onclick="closeModal('auth-modal')">✕</button>
+    <div class="auth-header">
+      <span class="auth-icon">🕯</span>
+      <h3 class="modal-title" id="auth-title">خوش آمدید</h3>
+      <p class="modal-subtitle" id="auth-subtitle">به memol وارد شوید</p>
     </div>
-    <form id="login-form" onsubmit="handleLogin(event)">
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login" onclick="switchAuthTab('login')">ورود</button>
+      <button class="auth-tab" data-tab="register" onclick="switchAuthTab('register')">ثبت‌نام</button>
+    </div>
+    <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
       <div class="form-group">
         <label class="form-label">نام کاربری</label>
-        <input type="text" id="login-username" class="input-field" placeholder="admin" autocomplete="username" required>
+        <input type="text" id="login-username" class="input-field" placeholder="نام کاربری خود را وارد کنید" autocomplete="username" required>
       </div>
       <div class="form-group">
         <label class="form-label">رمز عبور</label>
         <input type="password" id="login-password" class="input-field" placeholder="••••••••" autocomplete="current-password" required>
       </div>
-      <button type="submit" class="btn btn-gold btn-block mt-2">🔓 ورود به پنل</button>
-      <p style="font-size: 11px; color: var(--text-muted); text-align: center; margin-top: 14px;">
-        دسترسی فقط برای مدیر مجاز است. کاربران عادی می‌توانند فقط مشاهده کنند.
-      </p>
+      <button type="submit" class="btn btn-gold btn-block">🔓 ورود</button>
     </form>
+    <form id="register-form" class="auth-form hidden" onsubmit="handleRegister(event)">
+      <div class="form-group">
+        <label class="form-label">نام کاربری</label>
+        <input type="text" id="reg-username" class="input-field" placeholder="حداقل ۳ کاراکتر" autocomplete="username" minlength="3" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">رمز عبور</label>
+        <input type="password" id="reg-password" class="input-field" placeholder="حداقل ۶ کاراکتر" autocomplete="new-password" minlength="6" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">تکرار رمز عبور</label>
+        <input type="password" id="reg-password2" class="input-field" placeholder="رمز را دوباره وارد کنید" autocomplete="new-password" minlength="6" required>
+      </div>
+      <button type="submit" class="btn btn-gold btn-block">✍️ ایجاد حساب</button>
+    </form>
+    <p class="auth-hint" id="auth-hint">حساب ندارید؟ روی «ثبت‌نام» بزنید.</p>
   </div>
 </div>
 
-<!-- =========================== PRODUCT DETAIL MODAL =========================== -->
+<!-- ========== PRODUCT DETAIL MODAL ========== -->
 <div class="modal-overlay" id="product-modal">
   <div class="modal-content wide">
     <button class="modal-close" onclick="closeModal('product-modal')">✕</button>
-    <div class="product-detail-body" id="product-detail-body">
-      <!-- Filled by JS -->
-    </div>
+    <div class="product-detail-body" id="product-detail-body"></div>
   </div>
 </div>
 
-<!-- =========================== CART MODAL =========================== -->
+<!-- ========== CART MODAL ========== -->
 <div class="modal-overlay" id="cart-modal">
   <div class="modal-content wide">
     <button class="modal-close" onclick="closeModal('cart-modal')">✕</button>
@@ -1888,20 +282,18 @@ select.input-field option { background: var(--bg-soft); color: var(--text-main);
       <span class="cart-total-label">جمع کل:</span>
       <span class="cart-total-value" id="cart-total-value">۰ تومان</span>
     </div>
-    <button class="btn btn-gold btn-block" id="checkout-btn" onclick="handleCheckout()" style="display: none;">
-      📦 ثبت سفارش
-    </button>
+    <button class="btn btn-gold btn-block" id="checkout-btn" onclick="handleCheckout()" style="display: none;">📦 ثبت سفارش</button>
   </div>
 </div>
 
-<!-- =========================== ADMIN PRODUCT EDITOR MODAL =========================== -->
+<!-- ========== ADMIN PRODUCT EDITOR ========== -->
 <div class="modal-overlay" id="editor-modal">
   <div class="modal-content wide">
     <button class="modal-close" onclick="closeModal('editor-modal')">✕</button>
     <div class="modal-header">
       <span class="modal-icon">🕯</span>
-      <h3 class="modal-title" id="editor-title">افزودن محصول جدید</h3>
-      <p class="modal-subtitle">اطلاعات شمع را وارد کنید</p>
+      <h3 class="modal-title" id="editor-title">افزودن محصول</h3>
+      <p class="modal-subtitle">اطلاعات محصول را وارد کنید</p>
     </div>
     <form id="product-form" onsubmit="handleProductSave(event)">
       <input type="hidden" id="edit-product-id" value="">
@@ -1911,7 +303,7 @@ select.input-field option { background: var(--bg-soft); color: var(--text-main);
       </div>
       <div class="form-group">
         <label class="form-label">قیمت (تومان) *</label>
-        <input type="number" id="p-price" class="input-field" required min="0" placeholder="مثلاً: 450000">
+        <input type="number" id="p-price" class="input-field" required min="0" placeholder="450000">
       </div>
       <div class="form-group">
         <label class="form-label">دسته‌بندی *</label>
@@ -1924,7 +316,7 @@ select.input-field option { background: var(--bg-soft); color: var(--text-main);
       </div>
       <div class="form-group">
         <label class="form-label">توضیحات</label>
-        <textarea id="p-desc" class="input-field" placeholder="توضیح کوتاه درباره رایحه و ویژگی‌ها"></textarea>
+        <textarea id="p-desc" class="input-field" placeholder="توضیحات محصول"></textarea>
       </div>
       <div class="form-group">
         <label class="form-label">تصویر محصول</label>
@@ -1932,17 +324,17 @@ select.input-field option { background: var(--bg-soft); color: var(--text-main);
         <div class="upload-area" id="upload-area" onclick="document.getElementById('p-image').click()">
           <div class="upload-label" id="upload-label">
             <span class="upload-label-icon">📷</span>
-            کلیک کنید یا عکس را اینجا بکشید
+            کلیک کنید یا تصویر را اینجا رها کنید
           </div>
           <img class="upload-preview" id="upload-preview" style="display: none;">
         </div>
       </div>
-      <button type="submit" class="btn btn-gold btn-block">💾 ذخیره محصول</button>
+      <button type="submit" class="btn btn-gold btn-block">💾 ذخیره</button>
     </form>
   </div>
 </div>
 
-<!-- =========================== CONFIRM DIALOG =========================== -->
+<!-- ========== CONFIRM MODAL ========== -->
 <div class="modal-overlay" id="confirm-modal">
   <div class="modal-content" style="max-width: 400px;">
     <button class="modal-close" onclick="closeModal('confirm-modal')">✕</button>
@@ -1958,830 +350,18 @@ select.input-field option { background: var(--bg-soft); color: var(--text-main);
   </div>
 </div>
 
-<!-- =========================== TOAST =========================== -->
+<!-- ========== ADMIN FLOATING PANEL ========== -->
+<div class="admin-float" id="admin-float" style="display: none;">
+  <button class="admin-float-btn" id="admin-add-btn" onclick="handleAddProduct()" title="افزودن محصول">➕</button>
+  <button class="admin-float-btn" id="admin-save-btn" onclick="saveAllEdits()" title="ذخیره تغییرات">💾</button>
+</div>
+
+<!-- ========== TOAST ========== -->
 <div class="toast" id="toast">
   <span class="toast-icon" id="toast-icon">✓</span>
   <span id="toast-text">پیام</span>
 </div>
 
-<script>
-/* ==========================================================
-   ONYX CANDLE — Application Logic
-   ========================================================== */
-(function() {
-'use strict';
-
-// ============ CONSTANTS ============
-const STORAGE_KEY = 'onyx_candle_shop_v1';
-const SESSION_KEY = 'onyx_candle_admin_session';
-const DEFAULT_ADMIN = { username: 'admin', password: 'onyx2026' };
-const CATEGORY_LABELS = {
-  classic: 'کلاسیک',
-  floral: 'گلی',
-  woody: 'چوبی',
-  limited: 'ویژه'
-};
-const PLACEHOLDER_EMOJI = '🕯';
-
-// ============ STATE ============
-const State = {
-  products: [],
-  cart: [],
-  currentFilter: 'all',
-  currentSearch: '',
-  isAdmin: false,
-  editingProductId: null,
-  uploadImageData: null,
-  pendingConfirmAction: null
-};
-
-// ============ DEFAULT PRODUCTS ============
-const DEFAULT_PRODUCTS = [
-  {
-    id: 'seed-1',
-    name: 'شمع دارجیلینگ',
-    price: 380000,
-    category: 'woody',
-    description: 'رایحه چای سیاه دارجیلینگ با نت‌های چوبی و کمی مرکبات. مناسب برای عصرهای آرام.',
-    image: null
-  },
-  {
-    id: 'seed-2',
-    name: 'شمع یاس شب',
-    price: 420000,
-    category: 'floral',
-    description: 'عطر گل یاس سفید در شب تابستان. رایحه‌ای زنانه و آرام‌بخش.',
-    image: null
-  },
-  {
-    id: 'seed-3',
-    name: 'شمع چوب صندل',
-    price: 350000,
-    category: 'woody',
-    description: 'چوب صندل خالص با نت‌های گرم و زمینی. مناسب مدیتیشن.',
-    image: null
-  },
-  {
-    id: 'seed-4',
-    name: 'شمع کلاسیک وانیل',
-    price: 290000,
-    category: 'classic',
-    description: 'وانیل ماداگاسکار با شیرینی ملایم. کلاسیک و همیشه‌دوست‌داشتنی.',
-    image: null
-  },
-  {
-    id: 'seed-5',
-    name: 'شمع محدود عود',
-    price: 680000,
-    category: 'limited',
-    description: 'عود هندی خالص در تعداد محدود. رایحه‌ای عمیق و ماندگار.',
-    image: null
-  },
-  {
-    id: 'seed-6',
-    name: 'شمع رز دمشقی',
-    price: 460000,
-    category: 'floral',
-    description: 'گل رز دمشقی تازه با رایحه‌ای شیرین و عاشقانه.',
-    image: null
-  }
-];
-
-// ============ UTILITIES ============
-function uid() {
-  return 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
-}
-
-function escapeHTML(str) {
-  return String(str == null ? '' : str).replace(/[&<>"']/g, m => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[m]));
-}
-
-function formatPrice(num) {
-  const n = Number(num) || 0;
-  return n.toLocaleString('fa-IR') + ' تومان';
-}
-
-function debounce(fn, delay) {
-  let t;
-  return function(...args) {
-    clearTimeout(t);
-    t = setTimeout(() => fn.apply(this, args), delay);
-  };
-}
-
-// ============ TOAST ============
-let toastTimer = null;
-function showToast(message, type = 'success') {
-  const toast = document.getElementById('toast');
-  const text = document.getElementById('toast-text');
-  const icon = document.getElementById('toast-icon');
-  toast.className = 'toast ' + type;
-  text.textContent = message;
-  icon.textContent = type === 'error' ? '⚠' : type === 'success' ? '✓' : 'ℹ';
-  toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
-}
-
-// ============ STORAGE ============
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      State.products = Array.isArray(parsed.products) ? parsed.products : DEFAULT_PRODUCTS.slice();
-      State.cart = Array.isArray(parsed.cart) ? parsed.cart : [];
-      State.isAdmin = sessionStorage.getItem(SESSION_KEY) === 'true';
-    } else {
-      State.products = DEFAULT_PRODUCTS.slice();
-      State.cart = [];
-    }
-  } catch (e) {
-    console.warn('Load failed', e);
-    State.products = DEFAULT_PRODUCTS.slice();
-    State.cart = [];
-  }
-}
-
-function saveState() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      products: State.products,
-      cart: State.cart
-    }));
-  } catch (e) {
-    console.warn('Save failed', e);
-    showToast('خطا در ذخیره‌سازی. حافظه پر است.', 'error');
-  }
-}
-
-// ============ AUTH ============
-function handleLogin(event) {
-  event.preventDefault();
-  const username = document.getElementById('login-username').value.trim();
-  const password = document.getElementById('login-password').value;
-
-  if (username === DEFAULT_ADMIN.username && password === DEFAULT_ADMIN.password) {
-    State.isAdmin = true;
-    sessionStorage.setItem(SESSION_KEY, 'true');
-    closeModal('login-modal');
-    document.body.classList.add('admin-mode');
-    updateAdminUI();
-    renderProducts();
-    showToast('ورود موفق. شما در حالت مدیر هستید.', 'success');
-    document.getElementById('login-form').reset();
-  } else {
-    const modal = document.querySelector('#login-modal .modal-content');
-    modal.classList.add('shake');
-    setTimeout(() => modal.classList.remove('shake'), 400);
-    showToast('نام کاربری یا رمز عبور اشتباه است.', 'error');
-  }
-}
-
-function handleLogout() {
-  showConfirm('خروج از پنل', 'آیا می‌خواهید از حالت مدیر خارج شوید؟', () => {
-    State.isAdmin = false;
-    sessionStorage.removeItem(SESSION_KEY);
-    document.body.classList.remove('admin-mode');
-    updateAdminUI();
-    renderProducts();
-    showToast('از حالت مدیر خارج شدید.', 'success');
-  });
-}
-
-function handleAdminAction() {
-  closeMenu();
-  if (State.isAdmin) {
-    handleLogout();
-  } else {
-    openModal('login-modal');
-  }
-}
-
-function updateAdminUI() {
-  const indicator = document.getElementById('admin-indicator');
-  const drawerBtn = document.getElementById('drawer-admin-btn');
-  const drawerText = document.getElementById('drawer-admin-text');
-  const drawerInfo = document.getElementById('drawer-admin-info');
-
-  if (State.isAdmin) {
-    indicator.classList.add('visible');
-    drawerBtn.classList.add('logout');
-    drawerText.textContent = 'خروج از پنل مدیر';
-    drawerInfo.textContent = 'شما در حالت مدیر هستید';
-  } else {
-    indicator.classList.remove('visible');
-    drawerBtn.classList.remove('logout');
-    drawerText.textContent = 'استعلام اکانت / ورود مدیر';
-    drawerInfo.textContent = 'فقط مدیر مجاز به ویرایش است';
-  }
-}
-
-// ============ MENU ============
-function toggleMenu() {
-  const drawer = document.getElementById('menu-drawer');
-  const overlay = document.getElementById('menu-overlay');
-  const hamburger = document.getElementById('hamburger');
-  const isOpen = drawer.classList.contains('open');
-
-  if (isOpen) {
-    closeMenu();
-  } else {
-    drawer.classList.add('open');
-    overlay.classList.add('open');
-    hamburger.classList.add('open');
-    drawer.setAttribute('aria-hidden', 'false');
-    updateMenuCounts();
-  }
-}
-
-function closeMenu() {
-  document.getElementById('menu-drawer').classList.remove('open');
-  document.getElementById('menu-overlay').classList.remove('open');
-  document.getElementById('hamburger').classList.remove('open');
-  document.getElementById('menu-drawer').setAttribute('aria-hidden', 'true');
-}
-
-function updateMenuCounts() {
-  const counts = { all: State.products.length, classic: 0, floral: 0, woody: 0, limited: 0 };
-  State.products.forEach(p => {
-    if (counts[p.category] !== undefined) counts[p.category]++;
-  });
-  document.getElementById('menu-count-all').textContent = counts.all;
-  document.getElementById('menu-count-classic').textContent = counts.classic;
-  document.getElementById('menu-count-floral').textContent = counts.floral;
-  document.getElementById('menu-count-woody').textContent = counts.woody;
-  document.getElementById('menu-count-limited').textContent = counts.limited;
-  document.getElementById('menu-cart-count').textContent = State.cart.reduce((sum, i) => sum + i.qty, 0);
-}
-
-function filterFromMenu(category) {
-  closeMenu();
-  setFilter(category);
-  scrollToSection('products');
-}
-
-// ============ SCROLL ============
-function scrollToSection(id) {
-  const el = document.getElementById(id);
-  if (el) {
-    const offset = 70;
-    const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
-    window.scrollTo({ top, behavior: 'smooth' });
-  }
-}
-
-// ============ MODALS ============
-function openModal(id) {
-  const modal = document.getElementById(id);
-  if (modal) {
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-}
-
-function closeModal(id) {
-  const modal = document.getElementById(id);
-  if (modal) {
-    modal.classList.remove('active');
-    if (!document.querySelector('.modal-overlay.active')) {
-      document.body.style.overflow = '';
-    }
-  }
-}
-
-document.addEventListener('click', (e) => {
-  if (e.target.classList.contains('modal-overlay')) {
-    e.target.classList.remove('active');
-    if (!document.querySelector('.modal-overlay.active')) {
-      document.body.style.overflow = '';
-    }
-  }
-});
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
-    closeMenu();
-    document.body.style.overflow = '';
-  }
-});
-
-// ============ CONFIRM DIALOG ============
-function showConfirm(title, message, onConfirm, icon = '⚠️') {
-  document.getElementById('confirm-title').textContent = title;
-  document.getElementById('confirm-message').textContent = message;
-  document.getElementById('confirm-icon').textContent = icon;
-  State.pendingConfirmAction = onConfirm;
-
-  const okBtn = document.getElementById('confirm-ok-btn');
-  okBtn.onclick = () => {
-    if (typeof State.pendingConfirmAction === 'function') {
-      State.pendingConfirmAction();
-    }
-    State.pendingConfirmAction = null;
-    closeModal('confirm-modal');
-  };
-
-  openModal('confirm-modal');
-}
-
-// ============ FILTER & SEARCH ============
-function setFilter(filter) {
-  State.currentFilter = filter;
-  document.querySelectorAll('.filter-chip').forEach(chip => {
-    chip.classList.toggle('active', chip.dataset.filter === filter);
-  });
-  renderProducts();
-}
-
-function handleSearch(value) {
-  State.currentSearch = value.trim().toLowerCase();
-  renderProducts();
-}
-
-document.getElementById('filter-bar').addEventListener('click', (e) => {
-  const chip = e.target.closest('.filter-chip');
-  if (chip) setFilter(chip.dataset.filter);
-});
-
-// ============ PRODUCTS: RENDER ============
-function getFilteredProducts() {
-  return State.products.filter(p => {
-    const matchCat = State.currentFilter === 'all' || p.category === State.currentFilter;
-    const matchSearch = !State.currentSearch ||
-      p.name.toLowerCase().includes(State.currentSearch) ||
-      (p.description || '').toLowerCase().includes(State.currentSearch);
-    return matchCat && matchSearch;
-  });
-}
-
-function renderProducts() {
-  const grid = document.getElementById('product-grid');
-  const products = getFilteredProducts();
-
-  if (!products.length) {
-    grid.innerHTML = `
-      <div class="empty-state">
-        <div class="empty-state-icon">🕯</div>
-        <p>محصولی یافت نشد${State.isAdmin ? '. از پنل مدیریت، اولین شمع را اضافه کنید.' : '.'}</p>
-      </div>`;
-    updateMenuCounts();
-    return;
-  }
-
-  grid.innerHTML = products.map((p, i) => {
-    const img = p.image
-      ? `<img src="${p.image}" alt="${escapeHTML(p.name)}" loading="lazy">`
-      : `<div class="product-image-placeholder">${PLACEHOLDER_EMOJI}</div>`;
-
-    const adminActions = `
-      <div class="product-admin-actions">
-        <button class="admin-action-btn edit" onclick="event.stopPropagation(); handleEditProduct('${p.id}')" title="ویرایش">✏</button>
-        <button class="admin-action-btn delete" onclick="event.stopPropagation(); handleDeleteProduct('${p.id}')" title="حذف">🗑</button>
-      </div>`;
-
-    return `
-      <div class="product-card" style="animation-delay: ${i * 0.05}s" onclick="openProductDetail('${p.id}')">
-        ${adminActions}
-        <div class="product-image-wrapper">
-          <span class="product-badge">${CATEGORY_LABELS[p.category] || p.category}</span>
-          ${img}
-        </div>
-        <div class="product-info">
-          <div class="product-category">${CATEGORY_LABELS[p.category] || p.category}</div>
-          <div class="product-name">${escapeHTML(p.name)}</div>
-          <div class="product-desc">${escapeHTML(p.description || '')}</div>
-          <div class="product-footer">
-            <div class="product-price">${formatPrice(p.price)}</div>
-            <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart('${p.id}')" title="افزودن به سبد">+</button>
-          </div>
-        </div>
-      </div>`;
-  }).join('');
-
-  updateMenuCounts();
-}
-
-// ============ PRODUCT DETAIL ============
-function openProductDetail(id) {
-  const product = State.products.find(p => p.id === id);
-  if (!product) return;
-
-  const body = document.getElementById('product-detail-body');
-  const img = product.image
-    ? `<img src="${product.image}" alt="${escapeHTML(product.name)}">`
-    : `<div class="placeholder">${PLACEHOLDER_EMOJI}</div>`;
-
-  body.innerHTML = `
-    <div class="product-detail-image">${img}</div>
-    <div class="product-detail-info">
-      <div class="product-detail-category">${CATEGORY_LABELS[product.category] || product.category}</div>
-      <h3>${escapeHTML(product.name)}</h3>
-      <p class="product-detail-desc">${escapeHTML(product.description || 'شمع دست‌ساز با موم طبیعی.')}</p>
-      <div class="product-detail-price">${formatPrice(product.price)}</div>
-      <button class="btn btn-gold btn-block" onclick="addToCart('${product.id}'); closeModal('product-modal');">
-        🛒 افزودن به سبد خرید
-      </button>
-    </div>`;
-
-  openModal('product-modal');
-}
-
-// ============ PRODUCT CRUD ============
-function handleAddProduct() {
-  if (!State.isAdmin) { showToast('دسترسی ندارید', 'error'); return; }
-  State.editingProductId = null;
-  document.getElementById('editor-title').textContent = 'افزودن محصول جدید';
-  document.getElementById('product-form').reset();
-  document.getElementById('edit-product-id').value = '';
-  State.uploadImageData = null;
-  document.getElementById('upload-preview').style.display = 'none';
-  document.getElementById('upload-label').style.display = 'flex';
-  openModal('editor-modal');
-}
-
-function handleEditProduct(id) {
-  if (!State.isAdmin) return;
-  const product = State.products.find(p => p.id === id);
-  if (!product) return;
-
-  State.editingProductId = id;
-  document.getElementById('editor-title').textContent = 'ویرایش محصول';
-  document.getElementById('p-name').value = product.name;
-  document.getElementById('p-price').value = product.price;
-  document.getElementById('p-category').value = product.category;
-  document.getElementById('p-desc').value = product.description || '';
-  document.getElementById('edit-product-id').value = id;
-
-  State.uploadImageData = product.image || null;
-
-  const preview = document.getElementById('upload-preview');
-  const label = document.getElementById('upload-label');
-  if (product.image) {
-    preview.src = product.image;
-    preview.style.display = 'block';
-    label.style.display = 'none';
-  } else {
-    preview.style.display = 'none';
-    label.style.display = 'flex';
-  }
-
-  openModal('editor-modal');
-}
-
-function handleDeleteProduct(id) {
-  if (!State.isAdmin) return;
-  const product = State.products.find(p => p.id === id);
-  if (!product) return;
-
-  showConfirm(
-    'حذف محصول',
-    `آیا از حذف «${product.name}» مطمئن هستید؟ این عمل قابل بازگشت نیست.`,
-    () => {
-      State.products = State.products.filter(p => p.id !== id);
-      saveState();
-      renderProducts();
-      showToast('محصول حذف شد', 'success');
-    },
-    '🗑'
-  );
-}
-
-function handleProductSave(event) {
-  event.preventDefault();
-  if (!State.isAdmin) { showToast('دسترسی ندارید', 'error'); return; }
-
-  const name = document.getElementById('p-name').value.trim();
-  const price = Number(document.getElementById('p-price').value);
-  const category = document.getElementById('p-category').value;
-  const description = document.getElementById('p-desc').value.trim();
-  const editingId = document.getElementById('edit-product-id').value;
-
-  if (!name || price <= 0 || !category) {
-    showToast('لطفاً فیلدهای ضروری را پر کنید', 'error');
-    return;
-  }
-
-  if (editingId) {
-    const product = State.products.find(p => p.id === editingId);
-    if (product) {
-      product.name = name;
-      product.price = price;
-      product.category = category;
-      product.description = description;
-      if (State.uploadImageData !== null) product.image = State.uploadImageData;
-    }
-    showToast('محصول به‌روزرسانی شد', 'success');
-  } else {
-    State.products.unshift({
-      id: uid(),
-      name,
-      price,
-      category,
-      description,
-      image: State.uploadImageData
-    });
-    showToast('محصول جدید اضافه شد', 'success');
-  }
-
-  saveState();
-  renderProducts();
-  closeModal('editor-modal');
-}
-
-// ============ IMAGE UPLOAD ============
-function compressImage(file, maxWidth, quality) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        let w = img.width, h = img.height;
-        if (w > maxWidth) {
-          h = Math.round(h * (maxWidth / w));
-          w = maxWidth;
-        }
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, w, h);
-        try {
-          resolve(canvas.toDataURL('image/jpeg', quality));
-        } catch (err) {
-          reject(err);
-        }
-      };
-      img.onerror = reject;
-      img.src = e.target.result;
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
-
-function setupUploadArea() {
-  const input = document.getElementById('p-image');
-  const area = document.getElementById('upload-area');
-  const preview = document.getElementById('upload-preview');
-  const label = document.getElementById('upload-label');
-
-  input.addEventListener('change', async (e) => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      showToast('فقط فایل تصویری مجاز است', 'error');
-      return;
-    }
-    if (file.size > 10 * 1024 * 1024) {
-      showToast('حجم تصویر نباید از ۱۰ مگابایت بیشتر باشد', 'error');
-      return;
-    }
-    try {
-      const compressed = await compressImage(file, 800, 0.75);
-      State.uploadImageData = compressed;
-      preview.src = compressed;
-      preview.style.display = 'block';
-      label.style.display = 'none';
-      showToast('تصویر آماده شد', 'success');
-    } catch (err) {
-      showToast('خطا در پردازش تصویر', 'error');
-    }
-  });
-
-  area.addEventListener('dragover', (e) => {
-    e.preventDefault();
-    area.classList.add('dragover');
-  });
-  area.addEventListener('dragleave', () => area.classList.remove('dragover'));
-  area.addEventListener('drop', async (e) => {
-    e.preventDefault();
-    area.classList.remove('dragover');
-    const file = e.dataTransfer.files && e.dataTransfer.files[0];
-    if (!file || !file.type.startsWith('image/')) return;
-    try {
-      const compressed = await compressImage(file, 800, 0.75);
-      State.uploadImageData = compressed;
-      preview.src = compressed;
-      preview.style.display = 'block';
-      label.style.display = 'none';
-      showToast('تصویر آماده شد', 'success');
-    } catch (err) {
-      showToast('خطا در پردازش تصویر', 'error');
-    }
-  });
-}
-
-// ============ CART ============
-function addToCart(id) {
-  const product = State.products.find(p => p.id === id);
-  if (!product) return;
-
-  const item = State.cart.find(i => i.id === id);
-  if (item) {
-    item.qty++;
-  } else {
-    State.cart.push({ id, name: product.name, price: product.price, qty: 1, image: product.image });
-  }
-  saveState();
-  updateCartCount();
-  updateMenuCounts();
-  showToast('به سبد خرید اضافه شد', 'success');
-}
-
-function updateCartCount() {
-  const count = State.cart.reduce((sum, i) => sum + i.qty, 0);
-  const el = document.getElementById('cart-count');
-  el.textContent = count;
-  el.classList.toggle('visible', count > 0);
-}
-
-function openCart() {
-  renderCart();
-  openModal('cart-modal');
-}
-
-function renderCart() {
-  const container = document.getElementById('cart-items');
-  const totalWrap = document.getElementById('cart-total-wrapper');
-  const checkoutBtn = document.getElementById('checkout-btn');
-  const subtitle = document.getElementById('cart-subtitle');
-
-  if (!State.cart.length) {
-    container.innerHTML = `
-      <div class="cart-empty">
-        <div class="cart-empty-icon">🛒</div>
-        <p>سبد خرید شما خالی است</p>
-      </div>`;
-    totalWrap.style.display = 'none';
-    checkoutBtn.style.display = 'none';
-    subtitle.textContent = 'سبد خرید شما خالی است';
-    return;
-  }
-
-  container.innerHTML = State.cart.map(item => `
-    <div class="cart-item">
-      <div class="cart-item-img">
-        ${item.image ? `<img src="${item.image}" alt="">` : PLACEHOLDER_EMOJI}
-      </div>
-      <div class="cart-item-info">
-        <div class="cart-item-name">${escapeHTML(item.name)}</div>
-        <div class="cart-item-price">${formatPrice(item.price * item.qty)}</div>
-      </div>
-      <div class="cart-item-controls">
-        <button class="qty-btn" onclick="updateCartQty('${item.id}', -1)">−</button>
-        <span class="qty-display">${item.qty}</span>
-        <button class="qty-btn" onclick="updateCartQty('${item.id}', 1)">+</button>
-      </div>
-    </div>
-  `).join('');
-
-  const total = State.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-  document.getElementById('cart-total-value').textContent = formatPrice(total);
-  totalWrap.style.display = 'flex';
-  checkoutBtn.style.display = 'block';
-  subtitle.textContent = `${State.cart.length} محصول در سبد شما`;
-}
-
-function updateCartQty(id, delta) {
-  const item = State.cart.find(i => i.id === id);
-  if (!item) return;
-  item.qty += delta;
-  if (item.qty <= 0) {
-    State.cart = State.cart.filter(i => i.id !== id);
-  }
-  saveState();
-  renderCart();
-  updateCartCount();
-  updateMenuCounts();
-}
-
-function handleCheckout() {
-  if (!State.cart.length) return;
-  showConfirm(
-    'ثبت سفارش',
-    'سفارش شما ثبت خواهد شد. همکاران ما برای هماهنگی با شما تماس خواهند گرفت.',
-    () => {
-      State.cart = [];
-      saveState();
-      updateCartCount();
-      updateMenuCounts();
-      closeModal('cart-modal');
-      showToast('سفارش شما با موفقیت ثبت شد! 🎉', 'success');
-    },
-    '📦'
-  );
-}
-
-// ============ NAVBAR SCROLL EFFECT ============
-let lastScrollY = 0;
-window.addEventListener('scroll', () => {
-  const navbar = document.getElementById('navbar');
-  if (window.scrollY > 40) {
-    navbar.classList.add('scrolled');
-  } else {
-    navbar.classList.remove('scrolled');
-  }
-  lastScrollY = window.scrollY;
-}, { passive: true });
-
-// ============ INITIALIZATION ============
-function init() {
-  // Boot screen
-  setTimeout(() => {
-    document.getElementById('boot-screen').classList.add('hidden');
-  }, 1400);
-
-  // Load data
-  loadState();
-
-  // Set admin mode on body if already logged in
-  if (State.isAdmin) {
-    document.body.classList.add('admin-mode');
-  }
-
-  // Update UI
-  updateAdminUI();
-  updateCartCount();
-  renderProducts();
-  setupUploadArea();
-
-  // Add floating "Add Product" button in admin mode via body class
-  document.body.addEventListener('click', (e) => {
-    if (e.target.id === 'add-product-trigger') {
-      handleAddProduct();
-    }
-  });
-
-  // Add the add-product button dynamically
-  if (State.isAdmin) addAdminFloatingButton();
-}
-
-function addAdminFloatingButton() {
-  if (document.getElementById('admin-fab')) return;
-  const fab = document.createElement('button');
-  fab.id = 'admin-fab';
-  fab.innerHTML = '➕';
-  fab.title = 'افزودن محصول جدید';
-  fab.style.cssText = `
-    position: fixed; bottom: 24px; left: 24px; z-index: 9000;
-    width: 56px; height: 56px; border-radius: 50%;
-    background: var(--gold); color: #000; border: none;
-    font-size: 24px; font-weight: 900; cursor: pointer;
-    box-shadow: 0 10px 30px var(--gold-glow);
-    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  `;
-  fab.onclick = handleAddProduct;
-  fab.onmouseenter = () => fab.style.transform = 'scale(1.1) rotate(90deg)';
-  fab.onmouseleave = () => fab.style.transform = 'scale(1) rotate(0)';
-  document.body.appendChild(fab);
-}
-
-function removeAdminFloatingButton() {
-  const fab = document.getElementById('admin-fab');
-  if (fab) fab.remove();
-}
-
-// Watch admin mode changes
-const adminObserver = new MutationObserver(() => {
-  if (document.body.classList.contains('admin-mode')) {
-    addAdminFloatingButton();
-  } else {
-    removeAdminFloatingButton();
-  }
-});
-adminObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
-
-// ============ GLOBAL EXPORTS ============
-window.scrollToSection = scrollToSection;
-window.toggleMenu = toggleMenu;
-window.closeMenu = closeMenu;
-window.filterFromMenu = filterFromMenu;
-window.handleAdminAction = handleAdminAction;
-window.handleLogin = handleLogin;
-window.openCart = openCart;
-window.openModal = openModal;
-window.closeModal = closeModal;
-window.handleEditProduct = handleEditProduct;
-window.handleDeleteProduct = handleDeleteProduct;
-window.handleProductSave = handleProductSave;
-window.addToCart = addToCart;
-window.openProductDetail = openProductDetail;
-window.handleSearch = handleSearch;
-window.updateCartQty = updateCartQty;
-window.handleCheckout = handleCheckout;
-
-// Run
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init);
-} else {
-  init();
-}
-
-})();
-</script>
+<script src="app.js"></script>
 </body>
-</html>
+         </html>
